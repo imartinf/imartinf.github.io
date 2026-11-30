@@ -3,16 +3,16 @@
 <defs>
   <marker id="p-anuncios" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
   markerHeight="7" orient="auto-start-reverse">
-  <path d="M0 0 L10 5 L0 10 z" fill="var(--bosque)"/>
+  <path d="M2 1.5 L9 5 L2 8.5" fill="none" stroke="var(--forest)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
 </defs>
-  <text x="8" y="13" font-size="15" font-weight="600" letter-spacing="1.2" fill="var(--tenue)">INPUTS</text>
-<text x="522" y="13" font-size="15" font-weight="600" letter-spacing="1.2" fill="var(--tenue)">DETECTED STRATEGIES</text>
-<rect x="8" y="30" width="86" height="44" fill="var(--filete-suave)" stroke="var(--tenue)" stroke-width="1"/><text x="51" y="57" font-size="17" font-weight="400" text-anchor="middle" fill="var(--tinta)">image</text>
-<rect x="100" y="30" width="86" height="44" fill="var(--filete-suave)" stroke="var(--tenue)" stroke-width="1"/><text x="143" y="57" font-size="17" font-weight="400" text-anchor="middle" fill="var(--tinta)">audio</text>
-<rect x="192" y="30" width="86" height="44" fill="var(--filete-suave)" stroke="var(--tenue)" stroke-width="1"/><text x="235" y="57" font-size="17" font-weight="400" text-anchor="middle" fill="var(--tinta)">text</text>
-<path d="M286 52 L310 52" stroke="var(--bosque)" stroke-width="1.5" marker-end="url(#p-anuncios)"/><rect x="318" y="30" width="166" height="44" fill="var(--savia-suave)" stroke="var(--bosque)" stroke-width="1.4"/><text x="401" y="57" font-size="17" font-weight="600" text-anchor="middle" fill="var(--bosque)">multimodal model</text>
-<path d="M486 52 L512 52" stroke="var(--bosque)" stroke-width="1.5" marker-end="url(#p-anuncios)"/><rect x="522" y="30" width="115" height="44" fill="var(--petroleo-suave)"/><rect x="522" y="30" width="3" height="44" fill="var(--petroleo)"/><text x="535" y="57.5" font-size="17" font-weight="400" text-anchor="start" fill="var(--tinta)">urgency</text>
-<rect x="643" y="30" width="115" height="44" fill="var(--petroleo-suave)"/><rect x="643" y="30" width="3" height="44" fill="var(--petroleo)"/><text x="656" y="57.5" font-size="17" font-weight="400" text-anchor="start" fill="var(--tinta)">authority</text>
-<rect x="764" y="30" width="115" height="44" fill="var(--petroleo-suave)"/><rect x="764" y="30" width="3" height="44" fill="var(--petroleo)"/><text x="777" y="57.5" font-size="17" font-weight="400" text-anchor="start" fill="var(--tinta)">affect</text>
+  <text x="8" y="13" font-size="15" font-weight="600" letter-spacing="1.2" fill="var(--faint)">INPUTS</text>
+<text x="522" y="13" font-size="15" font-weight="600" letter-spacing="1.2" fill="var(--faint)">DETECTED STRATEGIES</text>
+<rect x="8" y="30" width="86" height="44" rx="14" fill="var(--rule-soft)" stroke="var(--faint)" stroke-width="1"/><text x="51" y="57" font-size="17" font-weight="400" text-anchor="middle" fill="var(--ink)">image</text>
+<rect x="100" y="30" width="86" height="44" rx="14" fill="var(--rule-soft)" stroke="var(--faint)" stroke-width="1"/><text x="143" y="57" font-size="17" font-weight="400" text-anchor="middle" fill="var(--ink)">audio</text>
+<rect x="192" y="30" width="86" height="44" rx="14" fill="var(--rule-soft)" stroke="var(--faint)" stroke-width="1"/><text x="235" y="57" font-size="17" font-weight="400" text-anchor="middle" fill="var(--ink)">text</text>
+<path d="M286 52 L310 52" stroke="var(--forest)" stroke-width="2" stroke-linecap="round" marker-end="url(#p-anuncios)"/><rect x="318" y="30" width="166" height="44" rx="14" fill="var(--sap-soft)" stroke="var(--forest)" stroke-width="1.4"/><text x="401" y="57" font-size="17" font-weight="600" text-anchor="middle" fill="var(--forest)">multimodal model</text>
+<path d="M486 52 L512 52" stroke="var(--forest)" stroke-width="2" stroke-linecap="round" marker-end="url(#p-anuncios)"/><rect x="522" y="30" width="115" height="44" rx="14" fill="var(--petrol-soft)"/><text x="535" y="57.5" font-size="17" font-weight="400" text-anchor="start" fill="var(--ink)">urgency</text>
+<rect x="643" y="30" width="115" height="44" rx="14" fill="var(--petrol-soft)"/><text x="656" y="57.5" font-size="17" font-weight="400" text-anchor="start" fill="var(--ink)">authority</text>
+<rect x="764" y="30" width="115" height="44" rx="14" fill="var(--petrol-soft)"/><text x="777" y="57.5" font-size="17" font-weight="400" text-anchor="start" fill="var(--ink)">affect</text>
 </svg>

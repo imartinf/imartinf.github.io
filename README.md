@@ -38,6 +38,7 @@ antetitulo: Publicaciones        el rótulo en mono sobre el título
 entradilla: Una línea de qué es  el párrafo grande de debajo
 nav: Research                    cómo aparece en la navegación
 orden: 2                         posición en la navegación
+foto: assets/retrato.jpg         opcional: la foto como fondo de la entrada
 ---
 
 ## Una sección
@@ -69,5 +70,24 @@ DOI— sin tener que marcarlo.
 
 ## El sistema visual
 
-Colores y tipografía salen de `identidad-imf/tokens.json`. Si cambias un token allí,
-actualiza `tema/estilos.css`.
+Colores, tipografía, radios y trazos salen de `identidad-imf/tokens.json` (Sistema IMF
+v1.2, «laboratorio vivo»). Llegan al sitio en `tema/tokens.css`, copia literal de
+`identidad-imf/dist/tokens.css`: si el repo del sistema está al lado, `build.py` la
+refresca solo; si no, se usa la que está commiteada. `tema/estilos.css` no define
+colores, solo decide cómo se usan.
+
+- **Formas redondas**: tarjetas, ideas y desplegables a `--radius-panel`; la barra,
+  los botones, el antetítulo y los números de sección en píldora (el número, de brote);
+  el pie es un panel bosque a `--radius-divider`.
+- **Portada con foto** (`foto:` en el front matter, hoy solo en Home): la foto es el fondo
+  de un panel bosque que abarca cabecera y presentación, y se corta antes de la primera
+  sección numerada. Se funde en bosque hacia la derecha y abajo, y un hueco flotante
+  impide que el texto pase por encima de la persona: está pensado para una foto con la
+  persona en la mitad izquierda. En móvil, la foto va arriba y el texto debajo.
+- **Anillos de crecimiento**: el único adorno, en la portada y en el pie. Los dibuja
+  `anillos()` en `build.py`, con la página como semilla: cada página tiene los suyos y
+  salen igual en cada build. Se ocultan en móvil y nunca van detrás de texto.
+- **Movimiento**: los anillos se trazan al cargar y se mecen muy despacio, el retrato
+  «respira», la raya de la marca crece, las secciones suben al entrar en pantalla y las
+  tarjetas se levantan al pasar por encima. Todo se apaga con *reducir movimiento* y al
+  imprimir, y sin JS no se oculta nada.

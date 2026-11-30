@@ -16,6 +16,7 @@ Convenciones del markdown (todas opcionales):
     entradilla: una línea     el párrafo grande bajo el título
     nav: Research             cómo aparece en la navegación
     orden: 2                  posición en la navegación
+    foto: assets/retrato.jpg  portada con foto de fondo (sin anillos)
     ---
 
     ## Sección            → rótulo pequeño en mayúsculas, con filete y número
@@ -31,10 +32,15 @@ Convenciones del markdown (todas opcionales):
     :::
 
     {{figura:nombre}}     → tema/figuras/nombre.svg, pegado en línea
+
+Los tokens llegan en tema/tokens.css, copia literal de identidad-imf/dist/tokens.css.
+Si el repo del sistema está al lado (../identidad-imf), se refresca solo al construir.
 """
 
 import argparse
+import math
 import pathlib
+import random
 import re
 import shutil
 
@@ -46,6 +52,7 @@ CONTENIDO = RAIZ / "contenido"
 TEMA = RAIZ / "tema"
 ESTATICO = RAIZ / "estatico"
 SALIDA = RAIZ / "site"
+TOKENS_SISTEMA = RAIZ.parent / "identidad-imf" / "dist" / "tokens.css"
 
 EXTENSIONES = [
     "attr_list", "tables", "footnotes", "md_in_html", "sane_lists",
@@ -80,6 +87,32 @@ def figuras(html):
     def pegar(m):
         return (TEMA / "figuras" / f"{m.group(1)}.svg").read_text(encoding="utf-8").strip()
     return re.sub(r"<p>\{\{figura:([\w-]+)\}\}</p>", pegar, html)
+
+
+def anillos(semilla, n=7):
+    """Anillos de crecimiento: el único adorno del sistema.
+
+    Curvas cerradas, excéntricas (la médula no está en el centro y cada anillo
+    se desplaza un poco más) y algo irregulares. Todas comparten la misma
+    ondulación de fondo, así que nunca se cruzan. La semilla fija el dibujo:
+    cada build sale igual. El color y la animación los pone estilos.css.
+    """
+    rnd = random.Random(semilla)
+    ondas = [(m, rnd.uniform(.018, .04), rnd.uniform(0, 2 * math.pi)) for m in (2, 3, 5)]
+    cx, cy = 118, 124
+    trazos = [f'<circle cx="{cx}" cy="{cy}" r="4.5"/>']
+    for k in range(n):
+        r = 13 + k * 14.5
+        ox, oy = cx + k * 1.7, cy - k * 1.2
+        ruido = [(m, rnd.uniform(0, .006), rnd.uniform(0, 2 * math.pi)) for m in (4, 7)]
+        puntos = []
+        for i in range(120):
+            t = 2 * math.pi * i / 120
+            rr = r * (1 + sum(a * math.sin(m * t + f) for m, a, f in ondas + ruido))
+            puntos.append(f"{ox + rr * math.cos(t):.1f} {oy + rr * math.sin(t):.1f}")
+        trazos.append(f'<path pathLength="1" style="--i:{k}" d="M{" L".join(puntos)}Z"/>')
+    return ('<svg class="anillos" viewBox="0 0 240 240" aria-hidden="true" focusable="false">'
+            f'<g>{"".join(trazos)}</g></svg>')
 
 
 def seccionar(html):
@@ -125,7 +158,12 @@ def main(serve=False):
         shutil.rmtree(SALIDA)
     SALIDA.mkdir()
     shutil.copytree(ESTATICO, SALIDA, dirs_exist_ok=True)
+    if TOKENS_SISTEMA.exists() and TOKENS_SISTEMA.read_bytes() != (TEMA / "tokens.css").read_bytes():
+        shutil.copy(TOKENS_SISTEMA, TEMA / "tokens.css")
+        print("  tema/tokens.css actualizado desde identidad-imf/dist/")
+    shutil.copy(TEMA / "tokens.css", SALIDA / "tokens.css")
     shutil.copy(TEMA / "estilos.css", SALIDA / "estilos.css")
+    cierre = anillos("cierre", n=9)
 
     for pag in paginas:
         raiz = "" if pag["slug"] == "" else "../"
@@ -138,20 +176,35 @@ def main(serve=False):
         )
         m = pag["meta"]
         cabecera = ""
+        cuerpo = pag["html"]
+        if m.get("foto"):
+            # La foto es el fondo de toda la escena de entrada: cabecera y texto de
+            # presentación. El hueco flota a la izquierda para que el texto rodee a la
+            # persona y no la tape; por debajo de ella, el texto ocupa todo el ancho.
+            # La escena se corta en la primera sección numerada: de ahí, fondo liso.
+            cabecera += (f'<div class="fondo" role="img" aria-label="{m.get("titulo", "")}" '
+                         f'style="--foto:url(\'{raiz}{m["foto"]}\')"></div>'
+                         '<div class="hueco" aria-hidden="true"></div>')
         if m.get("antetitulo"):
             cabecera += f'<p class="antetitulo">{m["antetitulo"]}</p>'
         if m.get("titulo"):
             cabecera += f'<h1>{m["titulo"]}</h1>'
         if m.get("entradilla"):
             cabecera += f'<p class="entradilla">{m["entradilla"]}</p>'
+        if m.get("foto") and cuerpo.startswith('<section class="intro">'):
+            intro, _, cuerpo = cuerpo.partition("</section>")
+            cabecera += intro.replace('<section class="intro">', '<div class="intro">', 1) + "</div>"
 
         pagina = (plantilla
                   .replace("{{titulo}}", m.get("titulo", "Iván Martín-Fernández"))
                   .replace("{{descripcion}}", m.get("descripcion", ""))
+                  .replace("{{clase_portada}}", " con-foto" if m.get("foto") else "")
+                  .replace("{{anillos:portada}}", "" if m.get("foto") else anillos(pag["slug"] or "portada"))
+                  .replace("{{anillos:cierre}}", cierre)
                   .replace("{{raiz}}", raiz)
                   .replace("{{nav}}", nav)
                   .replace("{{cabecera}}", cabecera)
-                  .replace("{{contenido}}", pag["html"]))
+                  .replace("{{contenido}}", cuerpo))
 
         destino = SALIDA if pag["slug"] == "" else SALIDA / pag["slug"]
         destino.mkdir(parents=True, exist_ok=True)

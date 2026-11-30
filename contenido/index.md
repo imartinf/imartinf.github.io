@@ -5,9 +5,8 @@ entradilla: I build computational models of the things about a video or an image
 descripcion: Multimodal models of subjective perception - memorability, persuasion strategies and social perception.
 nav: Home
 orden: 1
+foto: assets/retrato.jpg
 ---
-
-<img class="retrato" src="assets/retrato.jpg" alt="Iván Martín-Fernández">
 
 I recently finished my PhD at the **Speech Technology and Machine Learning Group (GTHAU)**,
 ETSIT — Universidad Politécnica de Madrid, where I now teach and continue my research.

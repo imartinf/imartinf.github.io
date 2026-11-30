@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{titulo}} · Iván Martín-Fernández</title>
 <meta name="description" content="{{descripcion}}">
+<meta name="theme-color" content="#EDEDE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<link rel="stylesheet" href="{{raiz}}tokens.css">
 <link rel="stylesheet" href="{{raiz}}estilos.css">
 </head>
 <body>
@@ -18,20 +20,39 @@
     <nav>{{nav}}</nav>
   </header>
 
-  <header class="portada">
+  <header class="portada{{clase_portada}}">
     {{cabecera}}
+    {{anillos:portada}}
   </header>
 
   {{contenido}}
 
   <footer>
-    Iván Martín-Fernández · GTHAU · ETSIT — Universidad Politécnica de Madrid<br>
+    <span class="firma">Iván Martín-Fernández</span>
+    GTHAU · ETSIT — Universidad Politécnica de Madrid<br>
     <a href="mailto:ivan.martinf@upm.es">ivan.martinf@upm.es</a> ·
     <a href="https://scholar.google.com/citations?user=1eHvsbsAAAAJ&amp;hl=es">Scholar</a> ·
     <a href="https://github.com/imartinf">GitHub</a> ·
     <a href="https://www.linkedin.com/in/ivan-martin-fernandez">LinkedIn</a>
+    {{anillos:cierre}}
   </footer>
 
 </div>
+<script>
+/* Las secciones suben suavemente al entrar en pantalla. Sin JS, o con
+   «reducir movimiento», no se oculta nada: la clase .revela la pone esto. */
+(function(){
+  if (!('IntersectionObserver' in window) ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('visto'); io.unobserve(e.target); }
+    });
+  }, {rootMargin:'0px 0px -60px 0px', threshold:0});
+  document.querySelectorAll('.wrap > section, .oferta, footer').forEach(function(el){
+    el.classList.add('revela'); io.observe(el);
+  });
+})();
+</script>
 </body>
 </html>
