@@ -5,7 +5,9 @@
 #
 # Campos:
 #   titulo, tipo (revista | congreso | workshop | tesis | preprint),
-#   estado (publicado | en-revision), anio, enviado (AAAA-MM, solo en revisión)
+#   estado (publicado | aceptado | en-revision), anio, enviado (AAAA-MM, solo en revisión)
+#          aceptado = presentado pero sin actas publicadas (p. ej. working notes de MediaEval);
+#          sale en Research igual, y el detector avisa cuando aparezca publicado.
 #   doi            o bien  enlace: {texto, url}   si no hay DOI
 #   autores        lista completa, en orden de firma (la posición se calcula de aquí)
 #   venue          cómo aparece en Research: '*Sensors* 25(6):1661'
@@ -185,7 +187,7 @@
     }
 - titulo: Overview of The MediaEval 2026 Predicting Movie and Commercial Memorability Task
   tipo: workshop
-  estado: publicado
+  estado: aceptado
   anio: 2026
   enlace:
     texto: PDF
@@ -225,7 +227,7 @@
     }
 - titulo: Predicting Long-Term Movie Recall from EEG with Deep Models
   tipo: workshop
-  estado: publicado
+  estado: aceptado
   anio: 2026
   enlace:
     texto: PDF
@@ -370,7 +372,7 @@
     }
 - titulo: 'Quest for Insight: Contextual and Popularity Factors in Movie Memorability Prediction'
   tipo: workshop
-  estado: publicado
+  estado: aceptado
   anio: 2026
   enlace:
     texto: PDF

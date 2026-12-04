@@ -307,15 +307,36 @@ def main():
                  and norm_doi(p.get("doi")) not in orcid_dois
                  and norm_titulo(p["titulo"]) not in orcid_tit] if oc is not None else []
 
+    # Aceptados (working notes, actas pendientes) que ya aparecen publicados en alguna fuente
+    por_titulo = {norm_titulo(r.get("titulo")): r for r in todos}
+    ya_salieron = [(p, por_titulo[norm_titulo(p["titulo"])]) for p in pubs
+                   if p.get("estado") == "aceptado" and not p.get("aviso_publicado")
+                   and norm_titulo(p["titulo"]) in por_titulo]
+
+    print(f"{len(ya_salieron)} aceptados que ya aparecen publicados", file=sys.stderr)
+    for p, r in ya_salieron:
+        print(f"  ✓ {p['titulo'][:70]} → {r.get('doi') or r.get('url')}", file=sys.stderr)
     print(f"{len(todos)} trabajos en las fuentes · {len(nuevos)} nuevos · "
           f"{len(sin_orcid)} publicados que ORCID no tiene", file=sys.stderr)
     for r in nuevos:
         print(f"  + {r.get('anio')} {r.get('tipo_api')} {r.get('doi')} {r['titulo'][:70]} "
               f"[{', '.join(sorted(r['fuentes']))}]", file=sys.stderr)
-    if args.en_seco or not nuevos:
+    if args.en_seco or not (nuevos or ya_salieron):
         for p in sin_orcid:
             print(f"  ORCID no tiene: {p['titulo'][:70]}", file=sys.stderr)
         return
+
+    # Anotar en el YAML dónde ha salido cada aceptado, para que haya un cambio que revisar
+    if ya_salieron:
+        texto = YAML.read_text(encoding="utf-8")
+        for p, r in ya_salieron:
+            destino = f"https://doi.org/{r['doi']}" if r.get("doi") else (r.get("url") or "?")
+            i = texto.find(p["titulo"][:60])
+            j = texto.find("estado: aceptado", i)
+            if i >= 0 and j >= 0 and "aviso_publicado" not in texto[j:j + 200]:
+                fin = texto.index("\n", j)
+                texto = texto[:fin] + f"\n  aviso_publicado: {destino}  # detector: revisar y pasar a publicado" + texto[fin:]
+        YAML.write_text(texto, encoding="utf-8")
 
     BIBTEX.mkdir(parents=True, exist_ok=True)
     bloques, entradas = [], []
@@ -336,18 +357,33 @@ def main():
 
     # Añadir al final del YAML sin reescribir lo que ya hay
     import io
-    buf = io.StringIO()
-    yaml.dump(entradas, buf, allow_unicode=True, sort_keys=False, width=100)
-    with YAML.open("a", encoding="utf-8") as f:
-        f.write("\n# --- propuestas por el detector: completar y quitar `borrador: true` ---\n")
-        f.write(buf.getvalue())
+    if not entradas:
+        entradas = None
+    if entradas:
+        buf = io.StringIO()
+        yaml.dump(entradas, buf, allow_unicode=True, sort_keys=False, width=100)
+        with YAML.open("a", encoding="utf-8") as f:
+            f.write("\n# --- propuestas por el detector: completar y quitar `borrador: true` ---\n")
+            f.write(buf.getvalue())
 
-    cuerpo = [f"El detector ha encontrado **{len(nuevos)}** trabajo(s) que no están en "
-              "`datos/publicaciones.yaml`. Están añadidos al final como `borrador: true`, "
-              "así que la web no cambia hasta que los completes.", "",
-              "Si alguno no debe aparecer (un dataset, un preprint ya publicado…), bórralo del YAML "
-              "y añade su DOI o título a `datos/ignorados.yaml` para que no vuelva a salir.", ""]
-    cuerpo += bloques
+    cuerpo = []
+    if nuevos:
+        cuerpo += [f"El detector ha encontrado **{len(nuevos)}** trabajo(s) que no están en "
+                   "`datos/publicaciones.yaml`. Están añadidos al final como `borrador: true`, "
+                   "así que la web no cambia hasta que los completes.", "",
+                   "Si alguno no debe aparecer (un dataset, un preprint ya publicado…), bórralo del YAML "
+                   "y añade su DOI o título a `datos/ignorados.yaml` para que no vuelva a salir.", ""]
+        cuerpo += bloques
+    if ya_salieron:
+        cuerpo += ["---", "", "#### Aceptados que ya están publicados", "",
+                   "En el YAML siguen como `estado: aceptado`, con una línea `aviso_publicado` donde han "
+                   "salido. Cambiar a `publicado`, poner el DOI o el enlace definitivo, borrar el aviso y "
+                   "repetir ORCID / CVN / LinkedIn como con un trabajo nuevo.", ""]
+        for p, r in ya_salieron:
+            destino = (f"[{r['doi']}](https://doi.org/{r['doi']})" if r.get("doi")
+                       else (r.get("url") or "sin enlace"))
+            cuerpo.append(f"- [ ] {p['titulo']} → {destino} (en {', '.join(sorted(r['fuentes']))})")
+        cuerpo.append("")
     if sin_orcid:
         cuerpo += ["---", "", "#### Publicados en la web que ORCID todavía no tiene", ""]
         cuerpo += [f"- [ ] {p['titulo']}" + (f" — `{p['doi']}`" if p.get("doi") else "") for p in sin_orcid]
