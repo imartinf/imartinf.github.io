@@ -807,10 +807,10 @@
     \ Share Alike 4.0 International}\n}\n"
   nota: Preprint en arXiv; en revisión en ICASSP (marginal accept por ahora)
 - titulo: Responsible Integration of Artificial Intelligence in Electronics Education
-  tipo: otro
+  tipo: congreso
   estado: publicado
   anio: 2026
-  doi: 10.5281/zenodo.21129105
+  doi: 10.5281/zenodo.21129106
   autores:
   - Fernando Fernández-Martínez
   - Iván Martín-Fernández
@@ -818,8 +818,9 @@
   - Sergio Esteban-Romero
   - Juan Manuel Montero
   - Rubén San-Segundo
-  venue: '*Zenodo*'
+  venue: 'GELS 2026, ETSIT-UPM, Madrid · presentación (Zenodo)'
   research: false
+  nota: GELS 2026 (24-26 junio 2026). Ficha en Zenodo, registro 21129106
   abstract: 'The widespread availability of generative artificial intelligence (AI) tools is transforming
     university teaching practices, particularly in technical disciplines that rely on programming and
     system design. While these tools offer new opportunities for learning support and creativity, they
@@ -1186,12 +1187,10 @@
     \ Iván and San-Segundo, Rubén and Gil-Martín, Manuel},\n    year={2024},\n    month=Nov, pages={32},\n\
     \    collection={ECSA-11}\n}\n"
 
-# --- propuestas por el detector: completar y quitar `borrador: true` ---
 - titulo: Multimodal and Multilingual Olfactory Matching based on Contrastive Learning
-  borrador: true
-  tipo: congreso
+  tipo: workshop
   estado: publicado
-  anio: 2024
+  anio: 2023
   enlace:
     texto: PDF
     url: https://ceur-ws.org/Vol-3658/paper24.pdf
