@@ -1,0 +1,1214 @@
+# Publicaciones de Iván Martín-Fernández: la ÚNICA fuente de verdad.
+# De aquí salen la página Research, las secciones de revistas de cv.md y cv-es.md y
+# todos los contadores del CV (ver publicaciones.py). No escribir publicaciones a mano
+# en los .md.
+#
+# Campos:
+#   titulo, tipo (revista | congreso | workshop | tesis | preprint | otro),
+#   ambito: docencia  → contribuciones de innovación educativa
+#   nota           comentario libre, no se publica
+#   estado (publicado | aceptado | en-revision), anio, enviado (AAAA-MM, solo en revisión)
+#          aceptado = presentado pero sin actas publicadas (p. ej. working notes de MediaEval);
+#          sale en Research igual, y el detector avisa cuando aparezca publicado.
+#   doi            o bien  enlace: {texto, url}   si no hay DOI
+#   autores        lista completa, en orden de firma (la posición se calcula de aquí)
+#   venue          cómo aparece en Research: '*Sensors* 25(6):1661'
+#   research       true si sale en la página Research
+#   resumen        la frase de Research (markdown)
+#   abstract, bibtex
+#   Solo revistas: revista, referencia ('85(1):30'), autores_cv (forma corta, con **Iván…**),
+#                  jcr: {factor, cuartil, top25}, correspondencia (true/false)
+#   borrador: true  → propuesta del detector; no se publica hasta quitarlo.
+
+- titulo: >-
+    Principled Evaluation of Multi-Label Persuasion in Advertisements with Large Vision-Language Models
+  tipo: revista
+  estado: publicado
+  anio: 2026
+  doi: 10.1145/3788874
+  autores:
+  - Iván Martín-Fernández
+  - Mihai Gabriel Constantin
+  - Bogdan Ionescu
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  autores_cv: >-
+    **Iván Martín-Fernández**, M. G. Constantin, B. Ionescu, M. Gil-Martín, F. Fernández-Martínez
+  venue: '*ACM TOMM* 22(7):1–27'
+  revista: ACM Transactions on Multimedia Computing, Communications and Applications
+  jcr:
+    factor: 6.0
+    cuartil: Q1
+    top25: true
+  correspondencia: true
+  research: true
+  resumen: >-
+    Persuasion strategy detection treated as the multi-label problem it really is, with a principled evaluation
+    framework and input-agnostic baselines. Fine-tuning only the linear projector lifts macro F1 on the
+    image test set from **0.227** (best zero-shot) to **0.396**, and part of it transfers to video; LoRA
+    does not.
+  abstract: >-
+    The automatic detection of persuasive strategies in advertisements presents a uniquely multimodal
+    challenge at the intersection of vision, language, and social cognition. While recent advances in
+    Large Vision-Language Models (LVLMs) offer promising capabilities for such tasks, current approaches
+    often rely on restrictive evaluation schemes that do not reflect the inherently multi-label nature
+    of persuasive messaging. In this work, we reframe persuasion strategy detection as a genuine multi-label
+    classification problem and propose a principled evaluation framework to enhance interpretability and
+    robustness. We apply this approach to both image and video datasets, examine their characteristics,
+    and introduce novel input-agnostic baselines that achieve macro F1 scores of 0.082 and 0.289 on the
+    respective test sets. As part of this analysis, we study label co-occurrence patterns and dataset
+    ambiguities, providing insights that inform both model interpretation and future dataset design. To
+    assess the native capabilities of LVLMs, we benchmark three open source models—PaliGemma, PaliGemma2,
+    and Qwen2.5-VL—on the image persuasion dataset. Under zero-shot conditions, we demonstrate that querying
+    each strategy individually with a logit-based decision threshold outperforms guided text generation.
+    The best-performing zero-shot model, Qwen2.5-VL, achieves a macro F1 score of 0.227 and a sample F1
+    score of 0.234 on the image test set, and 0.381 and 0.400 respectively on the video test set. We further
+    explore and compare two lightweight fine-tuning strategies that update only small subsets of model
+    parameters while keeping the remaining weights frozen: fine-tuning of the image-to-text tokens linear
+    projection and Low Rank Adaptation (LoRA) of the language model. Linear projector fine-tuning yields
+    a top macro F1 score of 0.396 on the image test set, marking a substantial improvement over zero-shot
+    performance. To evaluate cross-modal generalization, we apply fine-tuned image models to the video
+    dataset. Our experiments reveal that, while projection-based fine-tuning enables partial knowledge
+    transfer from image to video (macro F1 = 0.416 on a testing subset), LoRA adaptation severely disrupts
+    cross-modal performance (macro F1 = 0.189). Finally, we perform a per-strategy performance analysis,
+    looking into annotator- and data-centric factors that may influence LVLM performance. These findings
+    highlight the viability of open-weight LVLMs for fine-grained persuasion analysis and suggest efficient
+    pathways for domain-specific adaptation under realistic resource constraints.
+  bibtex: |
+    @article{10.1145/3788874,
+        author = {Mart\'{\i}n-Fern\'{a}ndez, Iv\'{a}n and Constantin, Mihai Gabriel and Ionescu, Bogdan and Gil-Mart\'{\i}n, Manuel and Fern\'{a}ndez-Mart\'{\i}nez, Fernando},
+        title = {Principled Evaluation of Multi-Label Persuasion in Advertisements with Large Vision-Language Models},
+        journal = {ACM Transactions on Multimedia Computing, Communications, and Applications},
+        volume = {22},
+        number = {7},
+        pages = {1--27},
+        year = {2026},
+        publisher = {Association for Computing Machinery},
+        doi = {10.1145/3788874}
+    }
+- titulo: >-
+    A comprehensive study on contrastive pre-training and fine tuning of vision and text transformers
+    for video memorability prediction
+  tipo: revista
+  estado: publicado
+  anio: 2026
+  doi: 10.1007/s11042-026-21260-3
+  autores:
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  autores_cv: '**Iván Martín-Fernández**, S. Esteban-Romero, M. Gil-Martín, F. Fernández-Martínez'
+  venue: '*Multimedia Tools and Applications* 85(1):30'
+  revista: Multimedia Tools and Applications
+  referencia: 85(1):30
+  jcr:
+    factor: 3.5
+    cuartil: Q2
+    top25: false
+  correspondencia: true
+  research: true
+  resumen: >-
+    FCLIP, a CLIP further pre-trained on memorability image–text pairs, compared fairly against unimodal
+    encoders of matched architecture and size. Its image encoders reach an SRCC of **0.672** on Memento10k
+    and its text encoders 0.632, both ahead of their unimodal baselines.
+  abstract: >-
+    Video memorability prediction has emerged as a key challenge for improving information retrieval,
+    content design, and user engagement. Prior work has shown that semantic cues play a crucial role in
+    determining memorability, with recent studies leveraging Contrastive Language-Image Pre-training (CLIP)
+    encoders to incorporate semantic information. However, the specific improvements attributable to CLIP
+    models remain unclear, as few studies systematically compare their performance against equivalent
+    unimodal encoders or explore fine-tuning strategies. This work addresses that gap through a comprehensive,
+    controlled evaluation of CLIP-based and unimodal encoders for video memorability prediction. We propose
+    FCLIP, a domain-adapted extension of CLIP that undergoes additional contrastive pre-training on memorability-specific
+    image-text pairs. Our experiments assess both feature extraction and supervised fine-tuning, ensuring
+    fair comparisons across models with matched architecture and parameter count. Results show that FCLIP
+    image encoders achieve a Spearman Rank Correlation Coefficient (SRCC) of 0.672 on the Memento10k dataset,
+    significantly outperforming unimodal Vision Transformers. FCLIP text encoders similarly outperform
+    unimodal baselines, reaching an SRCC of 0.632. These findings demonstrate that contrastive learning
+    and domain adaptation substantially improve memorability prediction, highlighting the importance of
+    semantic and multimodal pre-training in developing advanced content analysis systems.
+  bibtex: |
+    @article{10.1007/s11042-026-21260-3,
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Esteban-Romero, Sergio and Gil-Mart{\'\i}n, Manuel and Fern{\'a}ndez-Mart{\'\i}nez, Fernando},
+        title = {A comprehensive study on contrastive pre-training and fine tuning of vision and text transformers for video memorability prediction},
+        journal = {Multimedia Tools and Applications},
+        volume = {85},
+        number = {1},
+        pages = {30},
+        year = {2026},
+        doi = {10.1007/s11042-026-21260-3}
+    }
+- titulo: >-
+    A Case Study on Large Visual-Language Model Attention Explainability After Adaptation Using Persuasion
+    Strategies in Advertisements
+  tipo: congreso
+  estado: publicado
+  anio: 2026
+  doi: 10.1007/978-981-95-6950-2_8
+  autores:
+  - Iván Martín-Fernández
+  - Mihai Gabriel Constantin
+  - Bogdan Ionescu
+  - Sergio Esteban-Romero
+  - Fernando Fernández-Martínez
+  - Manuel Gil-Martín
+  venue: '*MMM 2026*, LNCS 16412, 103–116'
+  research: true
+  resumen: >-
+    Fine-tuning only PaliGemma's linear projector takes persuasion-strategy accuracy from 19.6% to **66.0%**.
+    The attention maps show why: sharper focus on image regions, less noise, and distinct patterns for
+    each strategy.
+  abstract: >-
+    Large Vision-Language Models (LVLMs) demonstrate impressive capabilities across multimodal tasks,
+    yet their inner workings remain poorly understood, particularly in subjective domains that involve
+    human perception. In this paper, we examine how attention patterns in LVLMs shift with task-specific
+    adaptation, using the task of detecting persuasion strategies in advertisements as a case study. This
+    task attempts to model 16 different techniques used to influence behavior or decision-making in marketing.
+    In particular, we leverage PaliGemma to classify persuasion strategies by applying a score-based logit
+    postprocessing approach. Under this setting, we compare zero-shot performance with fine-tuning of
+    the linear projector that maps image features to the language embedding space, achieving 19.6% and
+    66.0% accuracy, respectively, on the test set of the Persuasion Strategies in Advertisements corpus.
+    We perform an exhaustive model interpretability analysis to understand how this lightweight adaptation
+    method influences downstream performance, showing that fine-tuning sharpens attention to image regions
+    and reduces noise. Fine-tuning makes image token representations more task-specific, evidenced by
+    distinct attention patterns across persuasion strategies. These findings motivate deeper exploration
+    into LVLM interpretability.
+  bibtex: |
+    @inproceedings{10.1007/978-981-95-6950-2_8,
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Constantin, Mihai Gabriel and Ionescu, Bogdan and Esteban-Romero, Sergio and Fern{\'a}ndez-Mart{\'\i}nez, Fernando and Gil-Mart{\'\i}n, Manuel},
+        title = {A Case Study on Large Visual-Language Model Attention Explainability After Adaptation Using Persuasion Strategies in Advertisements},
+        booktitle = {MultiMedia Modeling},
+        series = {Lecture Notes in Computer Science},
+        volume = {16412},
+        pages = {103--116},
+        year = {2026},
+        publisher = {Springer Nature Singapore},
+        isbn = {978-981-95-6950-2},
+        doi = {10.1007/978-981-95-6950-2_8}
+    }
+- titulo: Overview of The MediaEval 2026 Predicting Movie and Commercial Memorability Task
+  tipo: workshop
+  estado: aceptado
+  anio: 2026
+  enlace:
+    texto: PDF
+    url: https://2026.multimediaeval.com/paper6.pdf
+  autores:
+  - Iván Martín-Fernández
+  - Aashutosh Ganesh
+  - Mihai Gabriel Constantin
+  - Claire-Hélène Demarty
+  - Manuel Gil-Martín
+  - Sebastian Halder
+  - Bogdan Ionescu
+  - Rukiye Savran Kiziltepe
+  - Ana Matran-Fernandez
+  - Alba G. Seco de Herrera
+  venue: MediaEval 2026, Predicting Movie and Commercial Memorability task
+  research: true
+  resumen: >-
+    The 2026 edition of the task I co-organise: four subtasks spanning movie clips, EEG-based recognition,
+    commercials and brands, now with colour palettes and movie metadata among the features.
+  abstract: >-
+    This paper presents the 2026 edition of the MediaEval Predicting Movie and Commercial Memorability
+    Task. Much like the previous edition, the benchmark is structured around four different subtasks:
+    (1.1) predicting long-term memorability using a movie clip, (1.2) classifying successful recognition
+    using participants EEG signals, (2.1) predicting long-term commercial video memorability and (2.2)
+    predicting the brand memorability associated with a video clip. This edition builds upon previous
+    years, introducing an expanded feature set that integrates colour palettes and movie metadata to enable
+    modelling strategies that go beyond video characteristics.
+  bibtex: |
+    @inproceedings{martin2026overview,
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Ganesh, Aashutosh and Constantin, Mihai Gabriel and Demarty, Claire-H{\'e}l{\`e}ne and Gil-Mart{\'\i}n, Manuel and Halder, Sebastian and Ionescu, Bogdan and Savran Kiziltepe, Rukiye and Matran-Fernandez, Ana and Seco de Herrera, Alba G.},
+        title = {Overview of The MediaEval 2026 Predicting Movie and Commercial Memorability Task},
+        booktitle = {MediaEval'26: Multimedia Evaluation Workshop},
+        address = {Amsterdam, Netherlands},
+        year = {2026},
+        url = {https://2026.multimediaeval.com/paper6.pdf}
+    }
+- titulo: Predicting Long-Term Movie Recall from EEG with Deep Models
+  tipo: workshop
+  estado: aceptado
+  anio: 2026
+  enlace:
+    texto: PDF
+    url: https://2026.multimediaeval.com/paper19.pdf
+  autores:
+  - Iván Martín-Fernández
+  - Jaime León
+  - Sergio Esteban-Romero
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: MediaEval 2026, Predicting Movie and Commercial Memorability task
+  research: true
+  resumen: >-
+    Lightweight CNNs, EEGNet and pre-trained SignalJEPA, subject-independent and subject-dependent. The
+    best official result, an AUC of **0.582**, comes from adapting SignalJEPA to each subject: subject
+    variability is still the bottleneck.
+  abstract: >-
+    This paper describes the THAU-UPM submissions to the MediaEval 2026 Predicting Movie and Commercial
+    Memorability Task, focusing on EEG-based prediction of movie recall. We compare lightweight convolutional
+    architectures, EEGNet, and pre-trained SignalJEPA representations under subject-independent and subject-dependent
+    training regimes. Our results show that deep learning models can capture weak but meaningful signals
+    from EEG, although performance remains below that of previous feature-based approaches. The best official
+    test result is obtained with subject-dependent adaptation of pre-trained SignalJEPA features, reaching
+    an AUC of 0.582 and suggesting that subject variability remains a major bottleneck for EEG-based recall
+    prediction.
+  bibtex: |
+    @inproceedings{martin2026predicting,
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Le{\'o}n, Jaime and Esteban-Romero, Sergio and Gil-Mart{\'\i}n, Manuel and Fern{\'a}ndez-Mart{\'\i}nez, Fernando},
+        title = {Predicting Long-Term Movie Recall from EEG with Deep Models},
+        booktitle = {MediaEval'26: Multimedia Evaluation Workshop},
+        address = {Amsterdam, Netherlands},
+        year = {2026},
+        url = {https://2026.multimediaeval.com/paper19.pdf}
+    }
+- titulo: 'A Review of Computational Memorability: A Benchmark Framework'
+  tipo: revista
+  estado: publicado
+  anio: 2026
+  doi: 10.1007/s11263-026-02880-6
+  autores:
+  - Mihai Gabriel Constantin
+  - Claire-Hélène Demarty
+  - Camilo Fosco
+  - Sebastian Halder
+  - Graham Healy
+  - Bogdan Ionescu
+  - Stefan Valentin Luncanu
+  - Iván Martín-Fernández
+  - Ana Matran-Fernandez
+  - Rukiye Savran Kiziltepe
+  - Alan F. Smeaton
+  - Liviu-Daniel Stefan
+  - Lorin Sweeney
+  - Alba García Seco de Herrera
+  autores_cv: >-
+    M. G. Constantin, C.-H. Demarty, C. Fosco, S. Halder, G. Healy, B. Ionescu, S. V. Luncanu, **Iván
+    Martín-Fernández** *et al.*
+  venue: '*International Journal of Computer Vision* 134(6):298'
+  revista: International Journal of Computer Vision
+  referencia: 134(6):298
+  jcr:
+    factor: 9.3
+    cuartil: Q1
+    top25: true
+  correspondencia: false
+  research: true
+  resumen: >-
+    A review of the MediaEval Predicting Video Memorability benchmark across its 2018–2023 editions: what
+    it has taught the field, and what is still open — interpretability, and memorability that is subjective
+    and depends on context.
+  abstract: >-
+    One of the powers of visual media lies in its ability to create a lasting impression on the viewer's
+    memory. In this digital age, where media is abundant and attention spans are fleeting, the task of
+    predicting which content will stick in the viewer's mind has become a critical challenge in computer
+    vision. Computational memorability seeks to address this by developing models that estimate how memorable
+    a piece of media is likely to be. In this review we focus on the MediaEval Predicting Video Memorability
+    benchmark, a recurring evaluation task that has run annually since 2018. This benchmark provides a
+    unique and consistent framework for researchers to compare and refine their memorability prediction
+    techniques using standardised datasets and metrics. Its reproducible framework has proven invaluable
+    for tracking progress and fostering innovation in this rapidly evolving domain. We analyse the evolution
+    of the benchmark across its 2018–2023 editions, discussing the challenges that still remain, such
+    as the need for more interpretability in models and the difficulty of predicting subjective and context-dependent
+    memorability. By analysing and synthesising the collective insights gained from this task, we endeavour
+    to inspire new avenues of inquiry and drive progress towards a more comprehensive understanding of
+    this topic.
+  bibtex: |
+    @article{10.1007/s11263-026-02880-6,
+        author = {Constantin, Mihai Gabriel and Demarty, Claire-H{\'e}l{\`e}ne and Fosco, Camilo and Halder, Sebastian and Healy, Graham and Ionescu, Bogdan and Luncanu, Stefan Valentin and Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Matran-Fernandez, Ana and Savran Kiziltepe, Rukiye and Smeaton, Alan F. and Stefan, Liviu-Daniel and Sweeney, Lorin and Garc{\'\i}a Seco de Herrera, Alba},
+        title = {A Review of Computational Memorability: A Benchmark Framework},
+        journal = {International Journal of Computer Vision},
+        volume = {134},
+        number = {6},
+        pages = {298},
+        year = {2026},
+        doi = {10.1007/s11263-026-02880-6}
+    }
+- titulo: >-
+    A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals
+  tipo: revista
+  estado: publicado
+  anio: 2026
+  doi: 10.1038/s41597-026-07745-8
+  autores:
+  - Mario Lobo-Alonso
+  - Iván Martín-Fernández
+  - I. Oropesa
+  - Roberto Barra-Chicote
+  - George Kontaxakis
+  - Rubén San-Segundo
+  autores_cv: >-
+    M. Lobo-Alonso, **Iván Martín-Fernández**, I. Oropesa, R. Barra-Chicote, G. Kontaxakis, R. San-Segundo
+  venue: '*Scientific Data*'
+  revista: Scientific Data
+  jcr:
+    factor: 6.9
+    cuartil: Q1
+    top25: true
+  correspondencia: false
+  research: true
+  resumen: >-
+    TESSCCo: EEG recorded while five TV commands are spoken aloud and covertly, in English and Spanish
+    — **7,936** epochs, 11.02 hours, 32 channels.
+  abstract: >-
+    This paper introduces TESSCCo (TV-control EEG-based Silent Speech Command Corpus), a new dataset including
+    electroencephalography (EEG) signals during Overt Speech (OS) and Covert Speech (CS) in different
+    languages. The dataset comprises repetitions of five different commands pronounced covertly and overtly
+    in English and Spanish from 21 healthy native Spanish speakers (13 male, 8 female, 23 ± 2 years old),
+    while EEG and audio were recorded. In addition, 3 non-native healthy Spanish speakers were recorded
+    under the same circumstances (3 male, 23.3 ± 0.6 years old). A total of 7936 available epochs (i.e.,
+    11.02 hours of data) were recorded with a 32 channel, 256 Hz sampling rate Water based EEG device.
+    The database was designed to maximize the number of different analysis involving EEG signals. The
+    final number of epochs, as well as the statistical analysis (showing significance in Broca's and Wernicke's
+    areas) and machine learning experiments (with subjects exceeding the chance level with basic machine
+    learning models), show that this material is a valuable resource for research on future ways of communication.
+  bibtex: |
+    @article{10.1038/s41597-026-07745-8,
+        author = {Lobo-Alonso, Mario and Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Oropesa, I. and Barra-Chicote, Roberto and Kontaxakis, George and San-Segundo, Rub{\'e}n},
+        title = {A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals},
+        journal = {Scientific Data},
+        year = {2026},
+        doi = {10.1038/s41597-026-07745-8}
+    }
+- titulo: 'Quest for Insight: Contextual and Popularity Factors in Movie Memorability Prediction'
+  tipo: workshop
+  estado: aceptado
+  anio: 2026
+  enlace:
+    texto: PDF
+    url: https://2026.multimediaeval.com/paper24.pdf
+  autores:
+  - Aashutosh Ganesh
+  - Iván Martín-Fernández
+  - Mirela Popa
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  - Nava Tintarev
+  venue: MediaEval 2026, Predicting Movie and Commercial Memorability task
+  research: true
+  resumen: >-
+    Is a clip memorable because the film is popular, or because you recognise it? Recognisability matters;
+    popularity and genre barely do.
+  abstract: >-
+    While the influence of visual factors on movie memorability has been extensively studied, the roles
+    of film recognizability, genre, and popularity remain underexplored. In this Quest for Insight paper,
+    we investigate these factors using the additional metadata provided in this edition of the MediaEval
+    Memorability Task. We use the "neutral" and "typical" labels as indicators of whether a film can be
+    recognized from a given clip. To approximate film popularity, we leverage user ratings from the MovieLens
+    dataset, while genre-level analyses are conducted using the provided genre annotations. Our analysis
+    reveals substantial differences between the memorability distributions of neutral and typical clips,
+    suggesting that recognizability plays an important role in memorability prediction. In contrast, we
+    find little to no correlation between film popularity and clip memorability. Similarly, memorability
+    scores exhibit only limited variation across film genres. These findings suggest that neither popularity
+    nor genre substantially influences movie-clip memorability, whereas the extent to which a film is
+    recognizable from a clip may be a key factor in understanding what makes content memorable.
+  bibtex: |
+    @inproceedings{ganesh2026quest,
+        author = {Ganesh, Aashutosh and Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Popa, Mirela and Gil-Mart{\'\i}n, Manuel and Fern{\'a}ndez-Mart{\'\i}nez, Fernando and Tintarev, Nava},
+        title = {Quest for Insight: Contextual and Popularity Factors in Movie Memorability Prediction},
+        booktitle = {MediaEval'26: Multimedia Evaluation Workshop},
+        address = {Amsterdam, Netherlands},
+        year = {2026},
+        url = {https://2026.multimediaeval.com/paper24.pdf}
+    }
+- titulo: >-
+    Parameter-Efficient Adaptation of Large Vision–Language Models for Video Memorability Prediction
+  tipo: revista
+  estado: publicado
+  anio: 2025
+  doi: 10.3390/s25061661
+  autores:
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Fernando Fernández-Martínez
+  - Manuel Gil-Martín
+  autores_cv: '**Iván Martín-Fernández**, S. Esteban-Romero, F. Fernández-Martínez, M. Gil-Martín'
+  venue: '*Sensors* 25(6):1661'
+  revista: Sensors
+  referencia: 25(6):1661
+  jcr:
+    factor: 3.5
+    cuartil: Q2
+    top25: false
+  correspondencia: true
+  research: true
+  resumen: >-
+    QLoRA fine-tuning turns Qwen-VL from a language model into a memorability score regressor, reaching
+    a state-of-the-art SRCC of **0.744** on Memento10k.
+  abstract: >-
+    The accurate modelling of video memorability, or the intrinsic properties that render a piece of audiovisual
+    content more likely to be remembered, will facilitate the development of automatic systems that are
+    more efficient in retrieving, classifying and generating impactful media. Recent studies have indicated
+    a strong correlation between the visual semantics of video and its memorability. This underscores
+    the importance of developing advanced visual comprehension abilities to enhance model performance.
+    It has been demonstrated that Large Vision–Language Models (LVLMs) demonstrate exceptional proficiency
+    in generalist, high-level semantic comprehension of images and video, due to their extensive multimodal
+    pre-training on a vast scale. This work makes use of the vast generalist knowledge of LVLMs and explores
+    efficient adaptation techniques with a view to utilising them as memorability predictors. In particular,
+    the Quantized Low-Rank Adaptation (QLoRA) technique is employed to fine-tune the Qwen-VL model with
+    memorability-related data extracted from the Memento10k dataset. In light of existing research, we
+    propose a particular methodology that transforms Qwen-VL from a language model to a memorability score
+    regressor. Furthermore, we consider the influence of selecting appropriate LoRA hyperparameters, a
+    design aspect that has been insufficiently studied. We validate the LoRA rank and alpha hyperparameters
+    using 5-Fold Cross-Validation and evaluate our best configuration on the official testing portion
+    of the Memento10k dataset, obtaining a state-of-the-art Spearman Rank Correlation Coefficient (SRCC)
+    of 0.744. Consequently, this work represents a significant advancement in modelling video memorability
+    through high-level semantic understanding.
+  bibtex: |
+    @article{s25061661,
+        article-number = {1661},
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Esteban-Romero, Sergio and Fern{\'a}ndez-Mart{\'\i}nez, Fernando and Gil-Mart{\'\i}n, Manuel},
+        doi = {10.3390/s25061661},
+        issn = {1424-8220},
+        journal = {Sensors},
+        number = {6},
+        title = {Parameter-Efficient Adaptation of Large Vision---Language Models for Video Memorability Prediction},
+        volume = {25},
+        year = {2025}
+    }
+- titulo: >-
+    Larger Encoders, Smaller Regressors: Label Dimensionality Reduction and Multimodal LLMs as Feature
+    Extractors for Predicting Social Perception
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.1145/3689062.3689083
+  autores:
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Jaime Bellver-Soler
+  - Fernando Fernández-Martínez
+  - Manuel Gil-Martín
+  venue: '*MuSe''24* @ ACM Multimedia, 20–27'
+  research: true
+  resumen: >-
+    Frozen multimodal LLMs as feature extractors for 16 social-perception attributes — plus a warning
+    worth its own paper: the same Pearson coefficient can come from two very different prediction sets,
+    one of them far less variable than the other.
+  abstract: >-
+    Designing reliable automatic models for social perception can contribute to a better understanding
+    of human behavior, enabling more trustworthy experiences in the multimedia on-line communication environment.
+    However, predicting social attributes from video data remains challenging due to the complex interplay
+    of visual, auditory, and linguistic cues. In this paper, we address this challenge by investigating
+    the effectiveness of Multimodal Large Language Models (MM-LLMs) for feature extraction in the MuSe-Perception
+    challenge. Firstly, our analysis of the novel LMU-ELP dataset has revealed high correlations between
+    certain perceptual dimensions, motivating using a single regression model for all 16 social attributes
+    to be predicted for a set of speakers appearing in recorded video clips. We demonstrate that dimensionality
+    reduction through Principal Component Analysis (PCA) can be applied to the label space without a relevant
+    performance loss. Secondly, by employing frozen MM-LLMs as feature extractors, we explore their ability
+    to capture perception-related information. We extract sequence embeddings from the Qwen-VL and Qwen-Audio
+    models and train a Multi-Layer Perceptron over the attention-pooled vectors for each one of the encoders,
+    obtaining a mean Pearson correlation of 0.22 using the average predictions for both models. Our best
+    result of 0.31 is achieved by training the same architecture over the baseline vit-ver and w2v-msp
+    features, which motivates further exploration on how to effectively leverage advanced MM-LLMs as feature
+    extractors. Lastly, a post hoc analysis of our results highlights the limitations of Pearson correlation
+    for evaluating regression performance in this context. In particular, a similar Pearson coefficient
+    can be obtained with two very different prediction sets displaying different levels of variability.
+    We take this result as a call to action in exploring alternative metrics to assess the regression
+    performance for the task.
+  bibtex: |
+    @inproceedings{10.1145/3689062.3689083,
+        author = {Mart\'{\i}n-Fern\'{a}ndez, Iv\'{a}n and Esteban-Romero, Sergio and Bellver-Soler, Jaime and Fern\'{a}ndez-Mart\'{\i}nez, Fernando and Gil-Mart\'{\i}n, Manuel},
+        title = {Larger Encoders, Smaller Regressors: Exploring Label Dimensionality Reduction and Multimodal Large Language Models as Feature Extractors for Predicting Social Perception},
+        year = {2024},
+        isbn = {9798400711992},
+        publisher = {Association for Computing Machinery},
+        address = {New York, NY, USA},
+        doi = {10.1145/3689062.3689083},
+        booktitle = {Proceedings of the 5th on Multimodal Sentiment Analysis Challenge and Workshop: Social Perception and Humor},
+        pages = {20--27},
+        series = {MuSe'24}
+    }
+- titulo: Exploring Video Transformers and Automatic Segment Selection for Memorability Prediction
+  tipo: workshop
+  estado: publicado
+  anio: 2023
+  enlace:
+    texto: CEUR-WS
+    url: https://ceur-ws.org/Vol-3658/paper25.pdf
+  autores:
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Jaime Bellver-Soler
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: MediaEval 2023, Predicting Video Memorability task
+  research: true
+  resumen: >-
+    A pre-trained ViViT with annotator-independent segment selection based on visual saliency. Fine-tuning
+    clearly beats a scratch-trained baseline; the choice of segment, less so.
+  abstract: >-
+    This paper summarises THAU-UPM's approach and results from the MediaEval 2023 Predicting Video Memorability
+    task. Focused on the generalisation subtask, our work leverages a pre-trained Video Vision Transformer
+    (ViViT), fine-tuned on memorability-related data, to model temporal and spatial relationships in videos.
+    We propose novel, annotator-independent automatic segment selection methods grounded in visual saliency.
+    These methods identify the most relevant video frames prior to conducting memorability score estimation.
+    This selection process is implemented during both training and evaluation phases. Our study demonstrates
+    the effectiveness of fine-tuning the ViViT model compared to a scratch-trained baseline, emphasising
+    the importance of pre-training for predicting memorability. However, the model shows comparable sensitivity
+    to both saliency-based and naive segment selection methods, suggesting that fine-tuning may harness
+    similar benefits from various video segments. These results underscore the robustness of our approach
+    but also signal the need for ongoing research.
+  bibtex: |
+    @article{martin2023exploring,
+        title = {Exploring Video Transformers and Automatic Segment Selection for Memorability Prediction},
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Esteban-Romero, Sergio and Bellver-Soler, Jaime and Gil-Mart{\'\i}n, Manuel and Fern{\'a}ndez-Mart{\'\i}nez, Fernando},
+        year = {2023}
+    }
+- titulo: Video Memorability Prediction From Jointly-learnt Semantic and Visual Features
+  tipo: congreso
+  estado: publicado
+  anio: 2023
+  doi: 10.1145/3617233.3617260
+  autores:
+  - Iván Martín-Fernández
+  - Ricardo Kleinlein
+  - Cristina Luna-Jiménez
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: '*CBMI ''23*, 178–182'
+  research: true
+  resumen: >-
+    Fine-tuning CLIP encoders on memorability raises SRCC in the text domain from 0.538 ± 0.007 to **0.575
+    ± 0.007** on Memento10k, with a milder trend in the visual domain.
+  abstract: >-
+    The memorability of a video is defined as an intrinsic property of its visual features that dictates
+    the fraction of people who recall having watched it on a second viewing within a memory game. Still,
+    unravelling what are the key features to predict memorability remains an obscure matter. This challenge
+    is addressed here by fine-tuning text and image encoders using a cross-modal strategy known as Contrastive
+    Language-Image Pre-training (CLIP). The resulting video-level data representations learned include
+    semantics and topic-descriptive information as observed from both modalities, hence enhancing the
+    predictive power of our algorithms. Our proposal achieves in the text domain a significantly greater
+    Spearman Rank Correlation Coefficient (SRCC) than a default pre-trained text encoder (0.575 ± 0.007
+    and 0.538 ± 0.007, respectively) over the Memento10K dataset. A similar trend, although less pronounced,
+    can be noticed in the visual domain. We believe these findings signal the potential benefits that
+    cross-modal predictive systems can extract from being fine-tuned to the specific issue of media memorability.
+  bibtex: |
+    @inproceedings{10.1145/3617233.3617260,
+        author = {Mart\'{\i}n-Fern\'{a}ndez, Iv\'{a}n and Kleinlein, Ricardo and Luna-Jim\'{e}nez, Cristina and Gil-Mart\'{\i}n, Manuel and Fern\'{a}ndez-Mart\'{\i}nez, Fernando},
+        title = {Video Memorability Prediction From Jointly-learnt Semantic and Visual Features},
+        year = {2023},
+        isbn = {9798400709128},
+        publisher = {Association for Computing Machinery},
+        address = {New York, NY, USA},
+        doi = {10.1145/3617233.3617260},
+        booktitle = {Proceedings of the 20th International Conference on Content-Based Multimedia Indexing},
+        pages = {178--182},
+        series = {CBMI '23}
+    }
+- titulo: >-
+    Synthesizing Olfactory Understanding: Multimodal Language Models for Image–Text Smell Matching
+  tipo: revista
+  estado: publicado
+  anio: 2025
+  doi: 10.3390/sym17081349
+  autores:
+  - S. Esteban-Romero
+  - Iván Martín-Fernández
+  - M. Gil-Martín
+  - F. Fernández-Martínez
+  autores_cv: S. Esteban-Romero, **Iván Martín-Fernández**, M. Gil-Martín, F. Fernández-Martínez
+  revista: Symmetry
+  referencia: 17(8):1349
+  jcr:
+    factor: 2.2
+    cuartil: Q2
+    top25: false
+  correspondencia: false
+  research: false
+- titulo: >-
+    Emotion recognition from body movement through interpretable motion-aware sequential modeling
+  tipo: revista
+  estado: publicado
+  anio: 2026
+  doi: 10.3389/frai.2026.1897208
+  autores:
+  - S. Esteban-Romero
+  - Iván Martín-Fernández
+  - R. San-Segundo
+  - M. Gil-Martín
+  - F. Fernández-Martínez
+  autores_cv: >-
+    S. Esteban-Romero, **Iván Martín-Fernández**, R. San-Segundo, M. Gil-Martín, F. Fernández-Martínez
+  revista: Frontiers in Artificial Intelligence
+  referencia: 9:1897208
+  jcr:
+    factor: 6.7
+    cuartil: Q1
+    top25: true
+  correspondencia: false
+  research: false
+- titulo: Optimizing Video Transformers for Isolated Sign Language Recognition
+  tipo: revista
+  estado: en-revision
+  enviado: 2026-06
+  revista: Computer Vision and Image Understanding (Elsevier)
+  research: false
+- titulo: >-
+    Evaluation of Transformer-Based EEG Image Classification Under Subject-Dependent and Subject-Independent
+    Protocols
+  tipo: revista
+  estado: en-revision
+  enviado: 2026-09
+  revista: Applied Soft Computing (Elsevier)
+  research: false
+
+# --- MediaEval 2025 (working notes en 2025.multimediaeval.com) ---
+- titulo: Overview of The MediaEval 2025 Predicting Movie and Commercial Memorability Task
+  tipo: workshop
+  estado: aceptado
+  anio: 2025
+  enlace:
+    texto: PDF
+    url: https://2025.multimediaeval.com/paper3.pdf
+  autores:
+  - Iván Martín-Fernández
+  - Mihai Gabriel Constantin
+  - Claire-Hélène Demarty
+  - Manuel Gil-Martín
+  - Sebastian Halder
+  - Bogdan Ionescu
+  - Rukiye Savran Kiziltepe
+  - Ana Matran-Fernandez
+  - Alba G. Seco de Herrera
+  venue: MediaEval 2025, Predicting Movie and Commercial Memorability task
+  research: true
+  resumen: >-
+    The 2025 edition of the task I co-organise moves from short clips to long-form content, with three
+    new datasets: 660 annotated movie excerpts, EEG from 27 viewers of those excerpts, and 424 commercials.
+  abstract: >-
+    This paper presents the 2025 edition of the MediaEval Predicting Movie and Commercial Memorability
+    task, which marks a shift in scope from short, out-of-context clips to long-form content. This edition
+    introduces three new datasets: the Movie Memorability Dataset with 660 annotated excerpts; the Essex
+    EEG Movie Memory dataset, which features electroencephalography (EEG) signals from 27 participants
+    who watched a subset of those movie excerpts; and VIDEM, a collection of 424 annotated commercial
+    videos. The task is structured around two subtasks, movie memorability and commercial memorability,
+    each comprising two challenges. For movie memorability, participants predict long-term memorability
+    scores from video content and detect individual recall using EEG data. For commercial memorability,
+    the challenges focus on predicting both video memorability and brand recall. This paper outlines the
+    task setup, datasets, extracted features, and evaluation procedures.
+  bibtex: |
+    @inproceedings{martin2025overview,
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Constantin, Mihai Gabriel and Demarty, Claire-H{\'e}l{\`e}ne and Gil-Mart{\'\i}n, Manuel and Halder, Sebastian and Ionescu, Bogdan and Savran Kiziltepe, Rukiye and Matran-Fernandez, Ana and Seco de Herrera, Alba G.},
+        title = {Overview of The MediaEval 2025 Predicting Movie and Commercial Memorability Task},
+        booktitle = {MediaEval'25: Multimedia Evaluation Workshop},
+        address = {Dublin, Ireland},
+        year = {2025},
+        url = {https://2025.multimediaeval.com/paper3.pdf}
+    }
+- titulo: Exploring Movie Recall Prediction Using Functional Descriptors of the EEG Signal
+  tipo: workshop
+  estado: aceptado
+  anio: 2025
+  enlace:
+    texto: PDF
+    url: https://2025.multimediaeval.com/paper4.pdf
+  autores:
+  - Iván Martín-Fernández
+  - Mario Lobo-Alonso
+  - Sergio Esteban-Romero
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: MediaEval 2025, Predicting Movie and Commercial Memorability task
+  research: true
+  resumen: >-
+    Oscillatory EEG features from five functional domains —visual, auditory, semantic, attentional and
+    emotional— to predict whether a movie clip will be recalled. Semantic and visual descriptors work
+    best (mean AUC 0.556), and training on each subject's own data reaches **0.656** on the test set.
+  abstract: >-
+    We present the contribution of THAU Group to the MediaEval Predicting Movie and Commercial Memorability
+    Challenge, focusing on Challenge 1.2: predicting subject-wise movie clip recall from EEG data. The
+    goal is to identify brain processes linked to long-term recall in naturalistic settings and to test
+    whether established neural markers can support predictive models. Focusing on five functional domains—visual,
+    auditory, semantic, attentional, and emotional—we extract oscillatory features and train ElasticNet
+    classifiers with Leave-One-Subject-Out validation. Semantic and visual descriptors prove most predictive
+    (mean AUC = 0.556), though performance varies across individuals. Clustering by per-area AUCs reveals
+    four subject profiles, and training only on data belonging to the subject being evaluated yields the
+    best test result on the testing set (AUC = 0.656). These findings underscore strong subject dependency
+    in EEG-based recall prediction and point toward adaptive, domain-specific models for long-term audiovisual
+    memory.
+  bibtex: |
+    @inproceedings{martin2025exploring,
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Lobo-Alonso, Mario and Esteban-Romero, Sergio and Gil-Mart{\'\i}n, Manuel and Fern{\'a}ndez-Mart{\'\i}nez, Fernando},
+        title = {Exploring Movie Recall Prediction Using Functional Descriptors of the EEG Signal},
+        booktitle = {MediaEval'25: Multimedia Evaluation Workshop},
+        address = {Dublin, Ireland},
+        year = {2025},
+        url = {https://2025.multimediaeval.com/paper4.pdf}
+    }
+
+# --- añadidas el 2026-12-04 a partir del detector ---
+- titulo: Optimizing Sequential Models through Temporal Landmark Selection and Normalization for Sign
+    Language Recognition
+  tipo: congreso
+  estado: publicado
+  anio: 2026
+  doi: 10.5220/0014281100004052
+  autores:
+  - Sergio Esteban-Romero
+  - Iván Martín-Fernández
+  - Cristina Luna-Jiménez
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  - Elisabeth André
+  venue: '*International Conference on Agents and Artificial Intelligence (ICAART)*'
+  research: false
+  abstract: This paper presents a comprehensive study of lightweight and efficient models for isolated
+    sign language recognition that achieve consistent performance in two benchmark datasets, AVASAG100
+    and WLASL100. Our pipeline leverages ViTPose to extract keypoints from every video frame, which are
+    then processed by Transformer-based architectures. We investigate the impact of keypoint normalization
+    and centering across frames, as well as the role of a learnable weighted pooling mechanism compared
+    to uniform averaging of encoder representations. Our findings show that normalization, particularly
+    centering, is crucial for stable and effective learning. Furthermore, while learnable weighted pooling
+    enhances performance in LSTM-based models, it provides limited benefit for Transformers, indicating
+    that Transformer representations are inherently more robust. Moreover, an ablation study related to
+    a simple yet effective frame selection strategy based on mean hand-confidence thresholds led to improved
+    efficiency efficiency. On WLASL100, the proposed compact Transformer with only 2.2M parameters achieves
+    strong results, 65.99% M-F1, 66.24% W-F1, and 67.83% Accuracy, demonstrating the effectiveness of
+    our approach in balancing efficiency and performance.
+  bibtex: "@inproceedings{Esteban_Romero_2026,\n    title={Optimizing Sequential Models through Temporal\
+    \ Landmark Selection and Normalization for Sign Language Recognition},\n    url={http://dx.doi.org/10.5220/0014281100004052},\n\
+    \    DOI={10.5220/0014281100004052},\n    booktitle={Proceedings of the 18th International Conference\
+    \ on Agents and Artificial Intelligence},\n    publisher={SCITEPRESS - Science and Technology Publications},\n\
+    \    author={Esteban-Romero, Sergio and Martín-Fernández, Iván and Luna-Jiménez, Cristina and Gil-Martín,\
+    \ Manuel and Fernández-Martínez, Fernando and André, Elisabeth},\n    year={2026},\n    pages={2499–2506}\n\
+    }\n"
+- titulo: 'Audio System One Model: Typed Probabilistic Perception of Emotion in Speech'
+  tipo: congreso
+  estado: en-revision
+  anio: 2026
+  doi: 10.48550/arxiv.2610.22401
+  autores:
+  - Jaime Bellver-Soler
+  - Iván Martín-Fernández
+  - Anmol Guragain
+  - Luis Fernando D’Haro
+  venue: '*arXiv*'
+  research: false
+  abstract: 'Speech applications ask many questions about the same voice: which emotion a listener perceives,
+    how aroused the speaker sounds, whether they sound frustrated. Classifiers answer fast, over one fixed
+    label set; audio language models (ALMs) take any question in text, but answer by generation, one pass
+    per question, with poorly calibrated probabilities. We present ASOM (Audio System One Model), a System
+    One model for speech: choice, score and yes/no questions written at request time are answered in one
+    pass, without generation, each with a probability distribution. Frozen speech and text encoders feed
+    a 6.2M-parameter reader with no per-class parameters, trained on listener vote distributions. On MSP-Podcast,
+    ASOM matches a classifier on the same features and data, leads the best of 6 zero-shot ALMs by 0.072
+    and an ALM fine-tuned on the same data by 0.026, and answers 20 questions in 13.1 ms, 17-41 times
+    faster than the ALMs. It also answers reworded, reduced and new label sets, scales and gender, and
+    on 21 unseen corpora in 13 languages it leads the best zero-shot ALM by 0.138 where the words carry
+    no emotion; where they do, the ALMs mostly read.'
+  bibtex: "@misc{https://doi.org/10.48550/arxiv.2610.22401,\n    doi = {10.48550/ARXIV.2610.22401},\n\
+    \  url = {https://arxiv.org/abs/2610.22401},\n  author = {Bellver-Soler, Jaime and Martín-Fernández,\
+    \ Iván and Guragain, Anmol and D'Haro, Luis Fernando},\n  keywords = {Sound (cs.SD), FOS: Computer\
+    \ and information sciences},\n  title = {Audio System One Model: Typed Probabilistic Perception of\
+    \ Emotion in Speech},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution\
+    \ Share Alike 4.0 International}\n}\n"
+  nota: Preprint en arXiv; en revisión en ICASSP (marginal accept por ahora)
+- titulo: Responsible Integration of Artificial Intelligence in Electronics Education
+  tipo: congreso
+  estado: publicado
+  anio: 2026
+  doi: 10.5281/zenodo.21129106
+  autores:
+  - Fernando Fernández-Martínez
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - Sergio Esteban-Romero
+  - Juan Manuel Montero
+  - Rubén San-Segundo
+  venue: 'GELS 2026, ETSIT-UPM, Madrid · presentación (Zenodo)'
+  research: false
+  nota: GELS 2026 (24-26 junio 2026). Ficha en Zenodo, registro 21129106
+  abstract: 'The widespread availability of generative artificial intelligence (AI) tools is transforming
+    university teaching practices, particularly in technical disciplines that rely on programming and
+    system design. While these tools offer new opportunities for learning support and creativity, they
+    also pose significant challenges to the development of reasoning, autonomy, and professional ethics
+    among students. This work presents recent efforts aimed at identifying responsible and pedagogically
+    sound ways of integrating AI into electronics-oriented curricula. These efforts have been developed
+    and applied at the School of Telecommunications Engineering of the Universidad Politécnica de Madrid
+    (UPM), across three courses with strong experimental and design components: Laboratory of Electronic
+    Systems (LSEL) in the Master’s in Electronic Systems Engineering (MUISE), and Sectorial Applications
+    (APSE) and Projects in Data and Systems Engineering (PIDS) in the Bachelor’s in Data and Systems Engineering
+    (GISD). The proposed approach combines project-based learning with structured reflective documentation
+    of students’ interactions with AI tools. Students are required to explicitly justify their use of
+    AI by reporting prompts, generated outputs, iterative refinements, and critical assessments. This
+    strategy frames AI as a cognitive support tool rather than a substitute for reasoning, shifting the
+    focus of evaluation toward understanding, validation, and decision-making processes. In LSEL, several
+    strategies were introduced to reinforce active and authentic learning, including real data acquisition
+    through sensors, diversified hardware configurations, constrained problem settings, and the analysis
+    of intentionally flawed code. These activities promote creative, evidence-based problem solving that
+    resists full automation. In APSE and PIDS, students actively participated in the creation and curation
+    of datasets for AI model development, fostering awareness of data quality, representativeness, and
+    bias. This engagement supports a deeper understanding of the full lifecycle of intelligent systems
+    and the ethical implications of data-driven design. The results of these experiences suggest that
+    a structured and reflective integration of AI can enhance learning outcomes while preserving core
+    engineering competencies. The work also provides transferable educational resources, including methodological
+    guidelines, assessment rubrics, and reflective templates, to support adoption in similar educational
+    contexts. Overall, this contribution advances current discussions on the role of AI in engineering
+    education, advocating for approaches in which AI augments—rather than replaces—reasoning, experimentation,
+    and critical judgment.'
+  bibtex: "@article{https://doi.org/10.5281/zenodo.21129105,\n    doi = {10.5281/ZENODO.21129105},\n \
+    \ url = {https://zenodo.org/doi/10.5281/zenodo.21129105},\n  author = {Fernández-Martínez, Fernando\
+    \ and Martín-Fernández, Iván and Gil-Martín, Manuel and Esteban-Romero, Sergio and Montero, Juan M\
+    \ and SAN SEGUNDO HERNANDEZ, RUBEN},\n  title = {Responsible Integration of Artificial Intelligence\
+    \ in Electronics Education},\n  publisher = {Zenodo},\n  year = {2026},\n  copyright = {Creative Commons\
+    \ Attribution 4.0 International}\n}\n"
+  ambito: docencia
+- titulo: Modeling Subjective Perception in Multimedia with Large-Scale Multimodal Models
+  tipo: tesis
+  estado: publicado
+  anio: 2026
+  doi: 10.20868/upm.thesis.97188
+  autores:
+  - Iván Martín-Fernández
+  research: false
+  abstract: 'Advances in Artificial Intelligence (AI) and research on human cognition have long evolved
+    in parallel, each informing and constraining the other. This dissertation adopts that perspective
+    and treats AI as a scientific instrument for studying subjective human perception. It asks whether
+    inherently subjective perceptual phenomena still exhibit enough regularity to be modeled computationally,
+    provided that semantic structure, multimodal representations, and principled adaptation are used.
+    The objective of this thesis is to develop and critically evaluate systems that predict subjective
+    human perception variables from multimedia content based on semantically grounded, large-scale multimodal
+    models under task-faithful protocols, using parameter-efficient adaptation. This objective is firstly
+    grounded by an initial case study on Electroencephalography (EEG)-based movie recall prediction and
+    then instantiated across video memorability prediction, persuasion strategy detection, and social
+    perception modeling. To this end, the dissertation first proposes a high level theoretical framework
+    of subjective perception grounded in a cognitive loop model that links sensory input, attention, memory,
+    internal representations, and action. This framework distinguishes between perceptual judgments with
+    high intersubject stability and more subjective variables that depend systematically on observer and
+    context. Empirically, large pre-trained multimodal models are treated as strong semantic priors and
+    evaluated under protocols that account for ambiguity and variability in subjective annotations. An
+    initial EEG-based case study shows that functionally grounded oscillatory descriptors contain predictive
+    information about movie recall despite substantial inter-subject variability. In video memorability
+    prediction, results reveal structured interactions between semantic interpretation, visual processing,
+    and temporal dynamics, but also limited cross setup generalization. Contrastive adaptation and low-rank
+    adaptation of large vision-language models often obtain stronger prediction results under the evaluated
+    protocols. However, scaling effects are not monotonic, suggesting that alignment, backbone design,
+    and adaptation capacity interact more strongly than total model size alone. In persuasion strategy
+    detection, reformulating evaluation under a unified multilabel framework exposes limitations of prior
+    protocols and shows that zero shot and adapted multimodal models can achieve competitive performance,
+    while attention and error analyses reveal task specific redistribution patterns and persistent cross
+    dataset fragility. In social perception modeling, results indicate the presence of a latent structure
+    organizing social traits, while also suggesting that simple probing or direct low-rank adaptation
+    of frozen models is not, by itself, sufficient in this low-resource setting. Stronger performance
+    emerges from architectures that project pre-trained audiovisual features into a shared semantic space
+    processed by a largely frozen language backbone. Overall, the thesis argues that subjective human
+    perception is neither arbitrary nor trivially predictable. It exhibits structured regularities that
+    can be captured when models are semantically grounded, adapted in a principled manner, and evaluated
+    with robust and task-faithful criteria. At the same time, generalization across domains and setups
+    remains fragile, constraining deployment. The key outcome is a set of empirical findings and methodological
+    guardrails for studying subjective perception with pre-trained multimodal models, including where
+    robustness breaks. These findings support the future development of tools for media auditing, high-quality
+    content creation, and more informed access to multimedia content. RESUMEN Los avances en Inteligencia
+    Artificial (IA) y la investigación sobre la cognición humana han evolucionado en paralelo durante
+    décadas, informándose y limitándose mutuamente. Esta tesis adopta esa perspectiva y concibe la IA
+    como instrumento científico para estudiar la percepción humana subjetiva. En concreto, investiga si
+    fenómenos perceptivos intrínsecamente subjetivos presentan regularidades suficientes para ser modelados
+    computacionalmente cuando se emplean estructuras semánticas, representaciones multimodales y estrategias
+    de adaptación fundamentadas. El objetivo es desarrollar y evaluar críticamente modelos multimodales
+    de gran escala, semánticamente fundamentados, capaces de predecir variables de percepción subjetiva
+    a partir de contenido multimedia bajo protocolos fieles a la tarea, mediante su adaptación eficiente.
+    Este objetivo se fundamenta en primer lugar mediante un estudio de caso sobre predicción de recuerdo
+    de vídeos a partir de electroencefalografía (EEG), y posteriormente se concreta en tres dominios:
+    predicción de la memorabilidad de un vídeo, detección de estrategias de persuasión y modelado de la
+    percepción social. Para ello, la tesis propone un marco teórico sobre la percepción subjetiva basado
+    en un modelo cognitivo que conecta entrada sensorial, atención, memoria, representaciones internas
+    y acción. Distingue entre variables objetivas, con alta estabilidad intersujeto, y subjetivas, que
+    dependen del observador y el contexto. Un estudio de caso inicial basado en EEG muestra que descriptores
+    oscilatorios fundamentados funcionalmente contienen información predictiva sobre el recuerdo de vídeos,
+    a pesar de la considerable variabilidad intersujeto. Empíricamente, los modelos multimodales preentrenados
+    se tratan como fuertes priors semánticos y se evalúan con protocolos que consideran la ambigüedad
+    y variabilidad de las anotaciones. En memorabilidad, los resultados revelan interacciones entre interpretación
+    semántica, procesamiento visual y dinámica temporal, pero también generalización limitada. La adaptación
+    contrastiva y de bajo rango obtiene mejores resultados bajo los protocolos evaluados, aunque el escalado
+    no es monótono. Esto sugiere que la alineación, el diseño del backbone y la capacidad efectivamente
+    adaptada interactúan de forma más determinante que el tamaño total del modelo por sí solo. En persuasión,
+    la reformulación bajo un marco multietiqueta evidencia limitaciones previas y muestra que modelos
+    zero-shot y adaptados alcanzan rendimiento competitivo, mientras los análisis de atención revelan
+    redistribuciones específicas y fragilidad entre conjuntos de datos. En percepción social, se identifica
+    una estructura latente que organiza los rasgos, mientras que los resultados sugieren que el uso zero-shot
+    o la adaptación directa de bajo rango de modelos congelados no resulta suficiente por sí solo en este
+    escenario de datos limitados. Arquitecturas que proyectan características audiovisuales en un espacio
+    semántico compartido procesado por un modelo de lenguaje mayoritariamente congelado obtienen mejor
+    rendimiento. En conjunto, la tesis sostiene que la percepción subjetiva no es ni arbitraria ni trivialmente
+    predecible. Presenta regularidades que pueden capturarse con modelos semánticamente fundamentados,
+    adaptados de forma fundamentada y evaluados con criterios robustos y fieles a la tarea. No obstante,
+    la generalización entre dominios y configuraciones experimentales sigue siendo frágil, lo que limita
+    su despliegue. El principal resultado es un conjunto de hallazgos empíricos y criterios metodológicos
+    para estudiar la percepción subjetiva con modelos multimodales preentrenados. Estos hallazgos pueden
+    orientar el desarrollo futuro de herramientas para la auditoría de medios, la creación de contenidos
+    de calidad y un acceso más informado al contenido multimedia.'
+  bibtex: "@phdthesis{Mart_n_Fern_ndez,\n    title={Modeling Subjective Perception in Multimedia with\
+    \ Large-Scale Multimodal Models},\n    url={http://dx.doi.org/10.20868/upm.thesis.97188},\n    DOI={10.20868/upm.thesis.97188},\n\
+    \    school={Universidad Politecnica de Madrid - University Library},\n    author={Martín Fernández,\
+    \ Iván}\n}\n"
+  venue: Universidad Politécnica de Madrid
+- titulo: Hand Gesture Recognition Using MediaPipe Landmarks and Deep Learning Networks
+  tipo: congreso
+  estado: publicado
+  anio: 2025
+  doi: 10.5220/0013053500003890
+  autores:
+  - Manuel Gil-Martín
+  - Marco Raoul Marini
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Luigi Cinque
+  venue: '*International Conference on Agents and Artificial Intelligence (ICAART)*'
+  research: false
+  abstract: .Advanced Human Computer Interaction techniques are commonly used in multiple application
+    areas, from entertainment to rehabilitation. In this context, this paper proposes a framework to recognize
+    hand gestures using a limited number of landmarks from the video images. This hand gesture recognition
+    system comprises an image processing module that extracts and processes the coordinates of 21 hand
+    points called landmarks, and a deep neural network module that models and classifies the hand gestures.
+    These landmarks are extracted automatically through MediaPipe software. The experiments were carried
+    out over the IPN Hand dataset in an independent-user scenario using a Subject-Wise Cross Validation.
+    They cover the use of different landmark-based formats, normalizations, lengths of the gesture representations,
+    and number of landmarks used as inputs. The system obtains significantly better accuracy when using
+    the raw coordinates of the 21 landmarks through 125 timesteps and a light Recurrent Neural Network
+    architecture (80.56 ± 1.19 %) or the hand anthropometric measures (82.20 ± 1.15 %) compared to using
+    the speed of the hand landmarks through the gesture (72.93 ± 1.34 %). The proposed framework studied
+    the effect of different landmark-based normalizations over the raw coordinates, obtaining an accuracy
+    of 83.67 ± 1.12 % when using as reference the wrist landmark from each frame, and an accuracy of 84.66
+    ± 1.09 % when using as reference the wrist landmark from the first video frame of the current gesture.
+    In addition, the proposed solution provided high recognition performance even when only using the
+    coordinates from 6 (82.15 ± 1.16 %) or 4 (81.46 ± 1.17 %) specific hand landmarks using as reference
+    the wrist landmark from the first video frame of the current gesture.
+  bibtex: "@inproceedings{Gil_Mart_n_2025,\n    title={Hand Gesture Recognition Using MediaPipe Landmarks\
+    \ and Deep Learning Networks},\n    url={http://dx.doi.org/10.5220/0013053500003890},\n    DOI={10.5220/0013053500003890},\n\
+    \    booktitle={Proceedings of the 17th International Conference on Agents and Artificial Intelligence},\n\
+    \    publisher={SCITEPRESS - Science and Technology Publications},\n    author={Gil-Martín, Manuel\
+    \ and Marini, Marco and Martín-Fernández, Iván and Esteban-Romero, Sergio and Cinque, Luigi},\n  \
+    \  year={2025},\n    pages={24–30}\n}\n"
+- titulo: Exploring the Effect of Size, Architecture and Fine-Tuning Hyperparameters on Large Visual-Language
+    Model Adaptation for Video Memorability Prediction
+  tipo: congreso
+  estado: publicado
+  anio: 2025
+  doi: 10.1109/cbmi66578.2025.11339266
+  autores:
+  - David Luna-García
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: '*International Workshop on Content-Based Multimedia Indexing (CBMI)*'
+  research: false
+  abstract: Predicting video memorability involves modeling audiovisual content to estimate its likelihood
+    of being remembered-relevant in areas like recommendation, marketing, and education. Leveraging the
+    semantic power of Large Vision-Language Models (LVLMs), we adapt Qwen2.5-VL models using Low-Rank
+    Adaptation (LoRA) to this task. We evaluate the influence of model size (3B vs. 7B) and LoRA hyperparameters
+    ($r$, α) on performance. Our best result, an SRCC of 0.7658 on the Memento10k development dataset
+    using 5-Fold Cross Validation, surpasses previous approaches and confirms the importance of careful
+    tuning. Notably, the model with the best zero-shot performance (3B) also achieved the highest fine-tuned
+    score, showing that zero-shot evaluation can predict adaptation success. Results challenge assumptions
+    about scaling in LVLMs and highlight the potential of smaller, well-adapted models.
+  bibtex: "@inproceedings{Luna_Garc_a_2025,\n    title={Exploring the Effect of Size, Architecture and\
+    \ Fine-Tuning Hyperparameters on Large Visual-Language Model Adaptation for Video Memorability Prediction},\n\
+    \    url={http://dx.doi.org/10.1109/cbmi66578.2025.11339266},\n    DOI={10.1109/cbmi66578.2025.11339266},\n\
+    \    booktitle={2025 International Conference on Content-Based Multimedia Indexing (CBMI)},\n    publisher={IEEE},\n\
+    \    author={Luna-García, David and Martín-Fernández, Iván and Esteban-Romero, Sergio and Gil-Martín,\
+    \ Manuel and Fernández-Martínez, Fernando},\n    year={2025},\n    month=Oct, pages={1–7}\n}\n"
+- titulo: Multimodal Audio-Language Model for Speech Emotion Recognition
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.21437/odyssey.2024-41
+  autores:
+  - Jaime Bellver Soler
+  - Iván Martín-Fernández
+  - José Manuel Bravo-Pacheco
+  - Sergio Esteban
+  - Fernando Fernández-Martínez
+  - Luis Fernando D’Haro
+  venue: '*The Speaker and Language Recognition Workshop (Odyssey)*'
+  research: false
+  abstract: In this paper, we present an approach to speech emotion recognition (SER) leveraging advances
+    in machine learning and audio processing, particularly through the integration of Large Language Models
+    (LLMs) with audio capabilities. Our proposed architecture combines an audio encoder, specifically
+    the Whisper-large-v3 model [1], with LLMs Phi 1.5 [2] and Gemma 2b [3] to create a robust and effective
+    system for categorizing emotions in speech. We compare the performance of our models against existing
+    approaches, achieving outstanding results in speech emotion recognition. Our findings demonstrate
+    the effectiveness of audio-language models (ALMs), with the Whisper-large-V3 and Gemma 2b combination
+    outperforming other alternatives.
+  bibtex: "@inproceedings{Bellver_2024,\n    series={odyssey_2024},\n    title={Multimodal Audio-Language\
+    \ Model for Speech Emotion Recognition},\n    url={http://dx.doi.org/10.21437/odyssey.2024-41},\n\
+    \    DOI={10.21437/odyssey.2024-41},\n    booktitle={The Speaker and Language Recognition Workshop\
+    \ (Odyssey 2024)},\n    publisher={ISCA},\n    author={Bellver, Jaime and Martín-Fernández, Ivan and\
+    \ Bravo-Pacheco, Jose M. and Esteban, Sergio and Fernández-Martínez, Fernando and D’Haro, Luis Fernando},\n\
+    \    year={2024},\n    month=June, pages={288–295},\n    collection={odyssey_2024}\n}\n"
+- titulo: LLM-Driven Multimodal Fusion for Human Perception Analysis
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.1145/3689062.3689084
+  autores:
+  - Sergio Esteban-Romero
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - David Griol
+  - Zoraida Callejas
+  - Fernando Fernández-Martínez
+  venue: '*MuSe''24* @ ACM Multimedia'
+  research: false
+  abstract: The Multimodal Sentiment Analysis Challenge presents two distinct sub-challenges related to
+    human perception characteristics. This paper focuses on the MUSE-PERCEPTION challenge, which aims
+    to predict the perceptual attributes of CEOs from video data. Specifically, we propose a novel approach
+    that leverages Multimodal Large Language Models (MM-LLM) to integrate multimodal features and generate
+    accurate predictions. Our proposal explores both the direct generation of target values using tuned
+    Qwen-VL and the extraction of semantic representations from a pre-trained Gemma-2B model. The latter
+    integrates multimodal data such as facial expressions (vit-fer), audio (w2v-msp) and additional features
+    such as egemaps or facenet512 results. The input data involve a task-specific cue and an audio transcript.
+    Feature projectors map each modality into the semantic space of the LLM, and mean or attention clustering
+    aggregates the final hidden state of the LLM. Next, an MLP uses these aggregated representations to
+    predict 16 perceptual attributes. To optimize model performance, we experimented with several fitting
+    methods and implemented a combined mean absolute error (MAE) and Pearson correlation coefficient (ρ)
+    loss function. The experimental results shows the effectiveness of this approach, and the Gemma-2B-based
+    model achieves a solid second place in the challenge. These results underscore the potential of MM-LLMs
+    to improve the understanding of human perception in professional contexts.
+  bibtex: "@inproceedings{Esteban_Romero_2024,\n    series={MM ’24},\n    title={LLM-Driven Multimodal\
+    \ Fusion for Human Perception Analysis},\n    url={http://dx.doi.org/10.1145/3689062.3689084},\n \
+    \   DOI={10.1145/3689062.3689084},\n    booktitle={Proceedings of the 5th on Multimodal Sentiment\
+    \ Analysis Challenge and Workshop: Social Perception and Humor},\n    publisher={ACM},\n    author={Esteban-Romero,\
+    \ Sergio and Martín-Fernández, Iván and Gil-Martín, Manuel and Griol-Barres, David and Callejas-Carrión,\
+    \ Zoraida and Fernández-Martínez, Fernando},\n    year={2024},\n    month=Oct, pages={45–51},\n  \
+    \  collection={MM ’24}\n}\n"
+- titulo: 'THAU-UPM at EmoSPeech-IberLEF2024: Efficient Adaptation of Mono-modal and Multi-modal Large
+    Language Models for Automatic Speech Emotion Recognition'
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  enlace:
+    texto: PDF
+    url: https://hispana.mcu.es/es/registros/registro.do?tipoRegistro=MTD&idBib=62716408
+  autores:
+  - Sergio Esteban-Romero
+  - Jaime Bellver Soler
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - Luis Fernando D'Haro Enríquez
+  - Fernando Fernández-Martínez
+  venue: IberLEF 2024 @ SEPLN
+  research: false
+  abstract: 'Automatic Speech Emotion Recognition (SER) is a pivotal task across domains such as psychology,
+    healthcare, or human-computer interaction. This study, conducted within the framework of the EmoSpeech
+    challenge at IberLEF 2024, explores efficient adaptation techniques for mono-modal and multi-modal
+    large language models (LLMs) for SER in Spanish. The challenge includes two tasks: one that relies
+    solely on textual transcriptions and another that integrates audio signals. For the text-only task,
+    we fine-tune the multilingual Gemma-2B model using the Low-Rank Adaptation (LoRA) method, optimizing
+    low-rank adaptation parameters. For the multi-modal task, we employ Qwen-Audio-Chat, enhancing its
+    performance using the LoRA technique, and we propose a novel Whisper-Gemma model that integrates Whisper-large-v3
+    audio encoder with the Gemma LLM, training only a projection layer. The metrics obtained as a result
+    of the experimentation process demonstrate the potential of both approaches. The fine-tuned Gemma-2B
+    model achieves an f1-macro score of 0.6094 on the text-only task, while the Qwen-Audio-Chat model
+    reaches 0.8248, indicating significant improvements in emotional recognition capabilities when combining
+    both modalities. Additionally, the Whisper-Gemma model achieves a competitive f1-macro score of 0.7904,
+    underscoring the effectiveness of using pre-trained audio encoders and smaller LLMs in SER tasks.
+    These findings highlight the value of parameter-efficient fine-tuning methods and the integration
+    of robust audio encoders with LLMs to enhance SER performance.'
+- titulo: ARTIFICIAL INTELLIGENCE-BASED EMOTION RECOGNITION SYSTEMS TO ENHANCE STUDENT MOTIVATION
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.21125/iceri.2024.0326
+  autores:
+  - José Manuel Bravo-Pacheco
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Manuel Gil-Martín
+  - Rubén San-Segundo
+  - Fernando Fernández-Martínez
+  venue: '*ICERI 2024 Proceedings* 942–950'
+  research: false
+  abstract: In contemporary education, traditional methodologies often struggle to captivate today's learners,
+    who are deeply immersed in a fast-paced, tech-driven world. To effectively engage this generation,
+    it's imperative to adopt innovative teaching methods that cater to diverse learning styles and leverage
+    cutting-edge technologies. This challenge is particularly pertinent in developing an emotion recognition
+    system capable of analyzing raw images or facial landmarks to discern the emotions exhibited by individuals.
+    Our Educational Innovation Project, "DEMOSEI - Design and implementation of demonstrator systems for
+    their application in the teaching-learning process in Intelligent Electronic Systems subjects," aims
+    to pioneer a novel approach in integrating emotion recognition technology into educational settings.
+    This work focuses on utilizing deep learning models, such as Convolutional Neural Networks (CNNs)
+    and facial landmark detection algorithms, to accurately identify and interpret human emotions. By
+    harnessing the power of these artificial intelligence-driven tools, students can explore and understand
+    the intricacies of emotional cues through practical applications. The project encompasses a comprehensive
+    pipeline from data acquisition and preprocessing to model training and deployment, empowering students
+    to delve into every stage of artificial intelligence development. The system is designed as an open
+    platform, encouraging students to experiment with different deep learning architectures and customization
+    options. Leveraging TensorFlow and Keras in Python, the system supports deployment on versatile platforms
+    like Google Colab or Raspberry Pi, ensuring accessibility and scalability in educational environments.
+    The system holds significant relevance across diverse academic disciplines, including computer science,
+    psychology, and artificial intelligence. Its interdisciplinary nature not only enhances educational
+    experiences but also fosters collaboration and innovation among students from varied backgrounds.
+    By bridging the gap between theoretical knowledge and practical application, this system prepares
+    learners to navigate the evolving landscape of artificial intelligence and contribute meaningfully
+    to the field.
+  bibtex: "@inproceedings{Bravo_Pacheco_2024,\n    series={ICERI2024},\n    title={ARTIFICIAL INTELLIGENCE-BASED\
+    \ EMOTION RECOGNITION SYSTEMS TO ENHANCE STUDENT MOTIVATION},\n    volume={1},\n    ISSN={2340-1095},\n\
+    \    url={http://dx.doi.org/10.21125/iceri.2024.0326},\n    DOI={10.21125/iceri.2024.0326},\n    booktitle={ICERI2024\
+    \ Proceedings},\n    publisher={IATED},\n    author={Bravo-Pacheco, José Manuel and Martín-Fernández,\
+    \ Iván and Esteban-Romero, Sergio and Gil-Martín, Manuel and San-Segundo, Rubén and Fernández-Martínez,\
+    \ Fernando},\n    year={2024},\n    month=Nov, pages={942–950},\n    collection={ICERI2024}\n}\n"
+  ambito: docencia
+- titulo: Frequency Analysis and Transfer Learning Across Different Body Sensor Locations in Parkinson’s
+    Disease Detection Using Inertial Signals
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.3390/ecsa-11-20507
+  autores:
+  - Alejandro Rey-Díaz
+  - Iván Martín-Fernández
+  - Rubén San-Segundo
+  - Manuel Gil-Martín
+  venue: '*ECSA-11* · Engineering Proceedings 82(1):32'
+  research: false
+  abstract: A detailed analysis of the inertial signals input is required when using deep learning models
+    for Parkinson’s Disease detection. This work explores the possibility of reducing the input size of
+    the models by studying the most appropriate frequency range and determines if it is feasible to evaluate
+    subjects with different sensor locations than those used during training. For experimentation, 3.2
+    s windows are used to classify signals between Parkinson’s patients and control subjects, applying
+    Fast Fourier Transform to the inertial signals and following a Leave-One-Subject-Out Cross-Validation
+    methodology for the PD-BioStampRC21 dataset. It has been observed that the frequency range of 0 to
+    5 Hz offers a classification accuracy rate of 75.75 ± 0.62% using the five available sensors for training
+    and evaluation, which is close to the model’s performance over the entire frequency range, from 0
+    to 15.625 Hz, which is 77.46 ± 0.60%. Regarding the transfer learning between sensors located in different
+    body parts, it was observed that training and evaluating the model using data from the right forearm
+    resulted in an accuracy of 65.17 ± 0.69%. When the model was trained with data from the opposite forearm,
+    the accuracy was similar, at 63.57 ± 0.69%. Likewise, comparable results were found when using data
+    from the other forearm and when training and evaluating with opposite thighs, with accuracy reductions
+    not exceeding 3%.
+  bibtex: "@inproceedings{Rey_D_az_2024,\n    series={ECSA-11},\n    title={Frequency Analysis and Transfer\
+    \ Learning Across Different Body Sensor Locations in Parkinson’s Disease Detection Using Inertial\
+    \ Signals},\n    url={http://dx.doi.org/10.3390/ecsa-11-20507},\n    DOI={10.3390/ecsa-11-20507},\n\
+    \    booktitle={ECSA-11},\n    publisher={MDPI},\n    author={Rey-Díaz, Alejandro and Martín-Fernández,\
+    \ Iván and San-Segundo, Rubén and Gil-Martín, Manuel},\n    year={2024},\n    month=Nov, pages={32},\n\
+    \    collection={ECSA-11}\n}\n"
+
+- titulo: Multimodal and Multilingual Olfactory Matching based on Contrastive Learning
+  tipo: workshop
+  estado: publicado
+  anio: 2023
+  enlace:
+    texto: PDF
+    url: https://ceur-ws.org/Vol-3658/paper24.pdf
+  autores:
+  - Sergio Esteban-Romero
+  - Iván Martín-Fernández
+  - Jaime Bellver-Soler
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: MediaEval 2023 · *CEUR Workshop Proceedings* Vol-3658
+  research: false
+  abstract: This paper introduces an innovative approach to the multimodal smell identification task,
+    using CLIPbased solutions employing Vision Transformers (ViT) as image processors and language-specific
+    text encoders. The proposed method addresses the question of whether image-text pairs convey similar
+    olfactory experiences by aligning them in a shared embedding space.A notable consideration in our
+    study is the challenge posed by class imbalance, where certain olfactory experiences have a more significant
+    representation. Hence, this paper describes a supervised methodology during the training of the CLIPbased
+    model, enhancing positive olfactory relationships while mitigating them otherwise. Additionally, we
+    have also explored different data balancing procedures aimed at preserving the original distribution
+    between languages. One of our proposed approaches has demonstrated enhanced accuracy compared to the
+    top-performing result reported in the past 2022 MUSTI challenge edition.

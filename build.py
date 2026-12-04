@@ -32,6 +32,7 @@ Convenciones del markdown (todas opcionales):
     :::
 
     {{figura:nombre}}     → tema/figuras/nombre.svg, pegado en línea
+    {{pub:...}}           → publicaciones, desde datos/publicaciones.yaml (ver publicaciones.py)
 
 Los tokens llegan en tema/tokens.css, copia literal de identidad-imf/dist/tokens.css.
 Si el repo del sistema está al lado (../identidad-imf), se refresca solo al construir.
@@ -46,6 +47,8 @@ import shutil
 
 import markdown
 import yaml
+
+import publicaciones
 
 RAIZ = pathlib.Path(__file__).parent
 CONTENIDO = RAIZ / "contenido"
@@ -139,12 +142,13 @@ def seccionar(html):
 def main(serve=False):
     plantilla = (TEMA / "base.html").read_text(encoding="utf-8")
     md = markdown.Markdown(extensions=EXTENSIONES)
+    pubs = publicaciones.cargar()
 
     paginas = []
     for ruta in sorted(CONTENIDO.glob("*.md")):
         meta, cuerpo = leer(ruta)
         md.reset()
-        cuerpo = bloques(cuerpo)
+        cuerpo = bloques(publicaciones.rellenar(cuerpo, pubs))
         paginas.append({
             "slug": "" if ruta.stem == "index" else ruta.stem,
             "meta": meta,
