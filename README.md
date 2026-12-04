@@ -19,6 +19,29 @@ O sin uv: `pip install markdown pymdown-extensions pyyaml && python3 build.py --
 > La primera vez hay que ir a **Settings → Pages** del repo y poner *Source: GitHub Actions*.
 > La rama `gh-pages` que quedó de mkdocs se puede borrar después.
 
+## Publicaciones
+
+`datos/publicaciones.yaml` es la **única fuente de verdad**. De ahí salen la página
+Research, las secciones de revistas de los dos CV y todos sus contadores (nº de artículos,
+Q1, primer o segundo autor, en revisión). En los `.md` solo hay marcadores `{{pub:…}}`;
+la lista está en `publicaciones.py`.
+
+Cada lunes, `.github/workflows/publicaciones.yml` ejecuta `herramientas/detectar.py`, que
+consulta OpenAlex, ORCID y Crossref. Si aparece algo que no está en el YAML ni en
+`datos/ignorados.yaml`, abre un PR con:
+
+- la entrada añadida como `borrador: true` (no se publica hasta quitarlo), con autores,
+  revista, abstract y BibTeX ya puestos;
+- lo que falta por rellenar a mano (cuartil JCR, resumen…);
+- qué hacer en ORCID, en el editor CVN (con el `.bib` en `datos/bibtex/`) y un borrador
+  para LinkedIn;
+- las publicaciones de la web que ORCID todavía no tiene.
+
+Para probarlo en local sin tocar nada: `python3 herramientas/detectar.py --en-seco`.
+
+> Para que la acción pueda abrir PR: **Settings → Actions → General → Workflow permissions**
+> → marcar *Allow GitHub Actions to create and approve pull requests*.
+
 ## Estructura
 
 ```
@@ -26,6 +49,9 @@ contenido/       las páginas, en markdown. Añadir un .md = añadir una página
 tema/base.html   la plantilla. Cinco marcadores: {{titulo}}, {{nav}}, {{cabecera}}…
 tema/estilos.css el sistema visual entero. Nada lo sobrescribe.
 estatico/        se copia tal cual a la raíz del sitio (imágenes, la hoja de la ACB)
+datos/           publicaciones.yaml (fuente de verdad), ignorados.yaml, bibtex/
+publicaciones.py convierte el YAML en markdown y cuenta lo que pide el CV
+herramientas/    detectar.py, el buscador de publicaciones nuevas
 build.py         el generador
 ```
 

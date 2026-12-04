@@ -1,0 +1,7 @@
+# Trabajos que el detector encuentra pero que no deben salir en la web ni volver a proponerse:
+# preprints ya publicados, versiones duplicadas, cosas que no son tuyas…
+# Basta con el DOI o con el título.
+#
+# - doi: 10.2139/ssrn.0000000
+# - titulo: Título exacto del trabajo
+[]

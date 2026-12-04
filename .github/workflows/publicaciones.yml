@@ -1,0 +1,46 @@
+name: Buscar publicaciones nuevas
+
+# Cada lunes consulta OpenAlex, ORCID y Crossref. Si encuentra trabajos que no están en
+# datos/publicaciones.yaml, abre (o actualiza) un PR con los borradores y la lista de
+# tareas para ORCID, CVN y LinkedIn. La web no cambia hasta que se acepta el PR.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"     # lunes, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  detectar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown pymdown-extensions pyyaml
+      - name: Buscar
+        run: python herramientas/detectar.py
+        env:
+          SALIDA_PR: ${{ runner.temp }}/pr.md
+      - name: Comprobar que la web sigue construyendo
+        run: python build.py
+      - name: Ver si hay PR que abrir
+        id: hay
+        run: echo "pr=$([ -f '${{ runner.temp }}/pr.md' ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
+      - name: Abrir o actualizar el PR
+        if: steps.hay.outputs.pr == 'si'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: publicaciones/nuevas
+          commit-message: "Publicaciones nuevas detectadas (borradores)"
+          title: "Publicaciones nuevas para revisar"
+          body-path: ${{ runner.temp }}/pr.md
+          add-paths: |
+            datos/publicaciones.yaml
+            datos/bibtex/*.bib
+          labels: publicaciones
+          delete-branch: true

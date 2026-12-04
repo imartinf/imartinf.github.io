@@ -12,7 +12,7 @@ descripcion: Currículum académico de Iván Martín-Fernández. GTHAU, ETSIT �
 
 ::: tarjetas
 - **Doctorado** Sobresaliente cum laude con mención internacional · junio de 2026
-- **Publicaciones** <span class="dato">7</span> artículos publicados · <span class="dato">4</span> en Q1 del JCR, los cuatro en el primer 25% · primer o segundo autor en <span class="dato">6</span>
+- **Publicaciones** <span class="dato">{{pub:n-revistas}}</span> artículos publicados · <span class="dato">{{pub:n-q1}}</span> en Q1 del JCR, {{pub:top25:es}} · primer o segundo autor en <span class="dato">{{pub:n-1o2}}</span>
 - **Congresos** <span class="dato">17</span> contribuciones internacionales, <span class="dato">15</span> como primer o segundo autor · <span class="dato">2</span> en un congreso CORE A\* · <span class="dato">5</span> más en innovación docente
 - **Docencia** <span class="dato">147 h</span> en cuatro asignaturas de Grado y Máster · <span class="dato">2</span> proyectos de innovación educativa
 - **Dirección de trabajos** <span class="dato">2</span> TFG y <span class="dato">1</span> TFM defendidos · uno de ellos con Matrícula de Honor
@@ -87,61 +87,9 @@ END, ICERI y GELS.
 Del TFM de 2026 salió una contribución al MediaEval 2026 Workshop firmada con el estudiante.
 
 ## Publicaciones en revista
-<p class="lede">Siete artículos publicados, seis de ellos como primer o segundo autor. Cuatro están en el primer cuartil del JCR, los cuatro dentro del 25% superior de su categoría. Dos manuscritos más en revisión.</p>
+<p class="lede">{{pub:lede-revistas:es}}</p>
 
-### Principled Evaluation of Multi-Label Persuasion in Advertisements with Large Vision-Language Models
-
-**Iván Martín-Fernández**, M. G. Constantin, B. Ionescu, M. Gil-Martín, F. Fernández-Martínez.
-*ACM Transactions on Multimedia Computing, Communications and Applications*, 2026.
-JCR 6.0 — **Q1**, primer 25%. Primer autor y autor de correspondencia.
-[10.1145/3788874](https://dl.acm.org/doi/10.1145/3788874)
-
-### A Review of Computational Memorability: A Benchmark Framework
-
-M. G. Constantin, C.-H. Demarty, C. Fosco, S. Halder, G. Healy, B. Ionescu, S. V. Luncanu,
-**Iván Martín-Fernández** *et al. International Journal of Computer Vision* 134(6):298, 2026.
-JCR 9.3 — **Q1**, primer 25%.
-[10.1007/s11263-026-02880-6](https://link.springer.com/article/10.1007/s11263-026-02880-6)
-
-### A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals
-
-M. Lobo-Alonso, **Iván Martín-Fernández**, I. Oropesa, R. Barra-Chicote, G. Kontaxakis,
-R. San-Segundo. *Scientific Data*, 2026. JCR 6.9 — **Q1**, primer 25%. Segundo autor.
-[10.1038/s41597-026-07745-8](https://www.nature.com/articles/s41597-026-07745-8)
-
-### A comprehensive study on contrastive pre-training and fine tuning of vision and text transformers for video memorability prediction
-
-**Iván Martín-Fernández**, S. Esteban-Romero, M. Gil-Martín, F. Fernández-Martínez.
-*Multimedia Tools and Applications* 85(1):30, 2026. JCR 3.5 — **Q2**. Primer autor y autor
-de correspondencia.
-[10.1007/s11042-026-21260-3](https://doi.org/10.1007/s11042-026-21260-3)
-
-### Parameter-Efficient Adaptation of Large Vision–Language Models for Video Memorability Prediction
-
-**Iván Martín-Fernández**, S. Esteban-Romero, F. Fernández-Martínez, M. Gil-Martín.
-*Sensors* 25(6):1661, 2025. JCR 3.5 — **Q2**. Primer autor y autor de correspondencia.
-[10.3390/s25061661](https://www.mdpi.com/1424-8220/25/6/1661)
-
-### Synthesizing Olfactory Understanding: Multimodal Language Models for Image–Text Smell Matching
-
-S. Esteban-Romero, **Iván Martín-Fernández**, M. Gil-Martín, F. Fernández-Martínez.
-*Symmetry* 17(8):1349, 2025. JCR 2.2 — **Q2**. Segundo autor.
-[10.3390/sym17081349](https://www.mdpi.com/2073-8994/17/8/1349)
-
-### Emotion recognition from body movement through interpretable motion-aware sequential modeling
-
-S. Esteban-Romero, **Iván Martín-Fernández**, R. San-Segundo, M. Gil-Martín, F. Fernández-Martínez.
-*Frontiers in Artificial Intelligence* 9:1897208, 2026.
-JCR 6.7 — **Q1**, top 25%. Segundo autor.
-[10.3389/frai.2026.1897208](https://doi.org/10.3389/frai.2026.1897208)
-
-??? note "En revisión"
-    *Optimizing Video Transformers for Isolated Sign Language Recognition* — Computer Vision
-    and Image Understanding (Elsevier), enviado en junio de 2026.
-
-    *Evaluation of Transformer-Based EEG Image Classification Under Subject-Dependent and
-    Subject-Independent Protocols* — Applied Soft Computing (Elsevier), enviado en
-    septiembre de 2026.
+{{pub:revistas:es}}
 
 ## Congresos
 <p class="lede">Diecisiete contribuciones en congresos internacionales, quince de ellas como primer o segundo autor y dos en un congreso CORE A*. Selección:</p>
