@@ -4,7 +4,9 @@
 # en los .md.
 #
 # Campos:
-#   titulo, tipo (revista | congreso | workshop | tesis | preprint),
+#   titulo, tipo (revista | congreso | workshop | tesis | preprint | otro),
+#   ambito: docencia  → contribuciones de innovación educativa
+#   nota           comentario libre, no se publica
 #   estado (publicado | aceptado | en-revision), anio, enviado (AAAA-MM, solo en revisión)
 #          aceptado = presentado pero sin actas publicadas (p. ej. working notes de MediaEval);
 #          sale en Research igual, y el detector avisa cuando aparezca publicado.
@@ -652,3 +654,478 @@
   enviado: 2026-09
   revista: Applied Soft Computing (Elsevier)
   research: false
+
+# --- añadidas el 2026-12-04 a partir del detector ---
+- titulo: Optimizing Sequential Models through Temporal Landmark Selection and Normalization for Sign
+    Language Recognition
+  tipo: congreso
+  estado: publicado
+  anio: 2026
+  doi: 10.5220/0014281100004052
+  autores:
+  - Sergio Esteban-Romero
+  - Iván Martín-Fernández
+  - Cristina Luna-Jiménez
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  - Elisabeth André
+  venue: '*International Conference on Agents and Artificial Intelligence (ICAART)*'
+  research: false
+  abstract: This paper presents a comprehensive study of lightweight and efficient models for isolated
+    sign language recognition that achieve consistent performance in two benchmark datasets, AVASAG100
+    and WLASL100. Our pipeline leverages ViTPose to extract keypoints from every video frame, which are
+    then processed by Transformer-based architectures. We investigate the impact of keypoint normalization
+    and centering across frames, as well as the role of a learnable weighted pooling mechanism compared
+    to uniform averaging of encoder representations. Our findings show that normalization, particularly
+    centering, is crucial for stable and effective learning. Furthermore, while learnable weighted pooling
+    enhances performance in LSTM-based models, it provides limited benefit for Transformers, indicating
+    that Transformer representations are inherently more robust. Moreover, an ablation study related to
+    a simple yet effective frame selection strategy based on mean hand-confidence thresholds led to improved
+    efficiency efficiency. On WLASL100, the proposed compact Transformer with only 2.2M parameters achieves
+    strong results, 65.99% M-F1, 66.24% W-F1, and 67.83% Accuracy, demonstrating the effectiveness of
+    our approach in balancing efficiency and performance.
+  bibtex: "@inproceedings{Esteban_Romero_2026,\n    title={Optimizing Sequential Models through Temporal\
+    \ Landmark Selection and Normalization for Sign Language Recognition},\n    url={http://dx.doi.org/10.5220/0014281100004052},\n\
+    \    DOI={10.5220/0014281100004052},\n    booktitle={Proceedings of the 18th International Conference\
+    \ on Agents and Artificial Intelligence},\n    publisher={SCITEPRESS - Science and Technology Publications},\n\
+    \    author={Esteban-Romero, Sergio and Martín-Fernández, Iván and Luna-Jiménez, Cristina and Gil-Martín,\
+    \ Manuel and Fernández-Martínez, Fernando and André, Elisabeth},\n    year={2026},\n    pages={2499–2506}\n\
+    }\n"
+- titulo: 'Audio System One Model: Typed Probabilistic Perception of Emotion in Speech'
+  tipo: congreso
+  estado: en-revision
+  anio: 2026
+  doi: 10.48550/arxiv.2610.22401
+  autores:
+  - Jaime Bellver-Soler
+  - Iván Martín-Fernández
+  - Anmol Guragain
+  - Luis Fernando D’Haro
+  venue: '*arXiv*'
+  research: false
+  abstract: 'Speech applications ask many questions about the same voice: which emotion a listener perceives,
+    how aroused the speaker sounds, whether they sound frustrated. Classifiers answer fast, over one fixed
+    label set; audio language models (ALMs) take any question in text, but answer by generation, one pass
+    per question, with poorly calibrated probabilities. We present ASOM (Audio System One Model), a System
+    One model for speech: choice, score and yes/no questions written at request time are answered in one
+    pass, without generation, each with a probability distribution. Frozen speech and text encoders feed
+    a 6.2M-parameter reader with no per-class parameters, trained on listener vote distributions. On MSP-Podcast,
+    ASOM matches a classifier on the same features and data, leads the best of 6 zero-shot ALMs by 0.072
+    and an ALM fine-tuned on the same data by 0.026, and answers 20 questions in 13.1 ms, 17-41 times
+    faster than the ALMs. It also answers reworded, reduced and new label sets, scales and gender, and
+    on 21 unseen corpora in 13 languages it leads the best zero-shot ALM by 0.138 where the words carry
+    no emotion; where they do, the ALMs mostly read.'
+  bibtex: "@misc{https://doi.org/10.48550/arxiv.2610.22401,\n    doi = {10.48550/ARXIV.2610.22401},\n\
+    \  url = {https://arxiv.org/abs/2610.22401},\n  author = {Bellver-Soler, Jaime and Martín-Fernández,\
+    \ Iván and Guragain, Anmol and D'Haro, Luis Fernando},\n  keywords = {Sound (cs.SD), FOS: Computer\
+    \ and information sciences},\n  title = {Audio System One Model: Typed Probabilistic Perception of\
+    \ Emotion in Speech},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution\
+    \ Share Alike 4.0 International}\n}\n"
+  nota: Preprint en arXiv; en revisión en ICASSP (marginal accept por ahora)
+- titulo: Responsible Integration of Artificial Intelligence in Electronics Education
+  tipo: otro
+  estado: publicado
+  anio: 2026
+  doi: 10.5281/zenodo.21129105
+  autores:
+  - Fernando Fernández-Martínez
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - Sergio Esteban-Romero
+  - Juan Manuel Montero
+  - Rubén San-Segundo
+  venue: '*Zenodo*'
+  research: false
+  abstract: 'The widespread availability of generative artificial intelligence (AI) tools is transforming
+    university teaching practices, particularly in technical disciplines that rely on programming and
+    system design. While these tools offer new opportunities for learning support and creativity, they
+    also pose significant challenges to the development of reasoning, autonomy, and professional ethics
+    among students. This work presents recent efforts aimed at identifying responsible and pedagogically
+    sound ways of integrating AI into electronics-oriented curricula. These efforts have been developed
+    and applied at the School of Telecommunications Engineering of the Universidad Politécnica de Madrid
+    (UPM), across three courses with strong experimental and design components: Laboratory of Electronic
+    Systems (LSEL) in the Master’s in Electronic Systems Engineering (MUISE), and Sectorial Applications
+    (APSE) and Projects in Data and Systems Engineering (PIDS) in the Bachelor’s in Data and Systems Engineering
+    (GISD). The proposed approach combines project-based learning with structured reflective documentation
+    of students’ interactions with AI tools. Students are required to explicitly justify their use of
+    AI by reporting prompts, generated outputs, iterative refinements, and critical assessments. This
+    strategy frames AI as a cognitive support tool rather than a substitute for reasoning, shifting the
+    focus of evaluation toward understanding, validation, and decision-making processes. In LSEL, several
+    strategies were introduced to reinforce active and authentic learning, including real data acquisition
+    through sensors, diversified hardware configurations, constrained problem settings, and the analysis
+    of intentionally flawed code. These activities promote creative, evidence-based problem solving that
+    resists full automation. In APSE and PIDS, students actively participated in the creation and curation
+    of datasets for AI model development, fostering awareness of data quality, representativeness, and
+    bias. This engagement supports a deeper understanding of the full lifecycle of intelligent systems
+    and the ethical implications of data-driven design. The results of these experiences suggest that
+    a structured and reflective integration of AI can enhance learning outcomes while preserving core
+    engineering competencies. The work also provides transferable educational resources, including methodological
+    guidelines, assessment rubrics, and reflective templates, to support adoption in similar educational
+    contexts. Overall, this contribution advances current discussions on the role of AI in engineering
+    education, advocating for approaches in which AI augments—rather than replaces—reasoning, experimentation,
+    and critical judgment.'
+  bibtex: "@article{https://doi.org/10.5281/zenodo.21129105,\n    doi = {10.5281/ZENODO.21129105},\n \
+    \ url = {https://zenodo.org/doi/10.5281/zenodo.21129105},\n  author = {Fernández-Martínez, Fernando\
+    \ and Martín-Fernández, Iván and Gil-Martín, Manuel and Esteban-Romero, Sergio and Montero, Juan M\
+    \ and SAN SEGUNDO HERNANDEZ, RUBEN},\n  title = {Responsible Integration of Artificial Intelligence\
+    \ in Electronics Education},\n  publisher = {Zenodo},\n  year = {2026},\n  copyright = {Creative Commons\
+    \ Attribution 4.0 International}\n}\n"
+  ambito: docencia
+- titulo: Modeling Subjective Perception in Multimedia with Large-Scale Multimodal Models
+  tipo: tesis
+  estado: publicado
+  anio: 2026
+  doi: 10.20868/upm.thesis.97188
+  autores:
+  - Iván Martín-Fernández
+  research: false
+  abstract: 'Advances in Artificial Intelligence (AI) and research on human cognition have long evolved
+    in parallel, each informing and constraining the other. This dissertation adopts that perspective
+    and treats AI as a scientific instrument for studying subjective human perception. It asks whether
+    inherently subjective perceptual phenomena still exhibit enough regularity to be modeled computationally,
+    provided that semantic structure, multimodal representations, and principled adaptation are used.
+    The objective of this thesis is to develop and critically evaluate systems that predict subjective
+    human perception variables from multimedia content based on semantically grounded, large-scale multimodal
+    models under task-faithful protocols, using parameter-efficient adaptation. This objective is firstly
+    grounded by an initial case study on Electroencephalography (EEG)-based movie recall prediction and
+    then instantiated across video memorability prediction, persuasion strategy detection, and social
+    perception modeling. To this end, the dissertation first proposes a high level theoretical framework
+    of subjective perception grounded in a cognitive loop model that links sensory input, attention, memory,
+    internal representations, and action. This framework distinguishes between perceptual judgments with
+    high intersubject stability and more subjective variables that depend systematically on observer and
+    context. Empirically, large pre-trained multimodal models are treated as strong semantic priors and
+    evaluated under protocols that account for ambiguity and variability in subjective annotations. An
+    initial EEG-based case study shows that functionally grounded oscillatory descriptors contain predictive
+    information about movie recall despite substantial inter-subject variability. In video memorability
+    prediction, results reveal structured interactions between semantic interpretation, visual processing,
+    and temporal dynamics, but also limited cross setup generalization. Contrastive adaptation and low-rank
+    adaptation of large vision-language models often obtain stronger prediction results under the evaluated
+    protocols. However, scaling effects are not monotonic, suggesting that alignment, backbone design,
+    and adaptation capacity interact more strongly than total model size alone. In persuasion strategy
+    detection, reformulating evaluation under a unified multilabel framework exposes limitations of prior
+    protocols and shows that zero shot and adapted multimodal models can achieve competitive performance,
+    while attention and error analyses reveal task specific redistribution patterns and persistent cross
+    dataset fragility. In social perception modeling, results indicate the presence of a latent structure
+    organizing social traits, while also suggesting that simple probing or direct low-rank adaptation
+    of frozen models is not, by itself, sufficient in this low-resource setting. Stronger performance
+    emerges from architectures that project pre-trained audiovisual features into a shared semantic space
+    processed by a largely frozen language backbone. Overall, the thesis argues that subjective human
+    perception is neither arbitrary nor trivially predictable. It exhibits structured regularities that
+    can be captured when models are semantically grounded, adapted in a principled manner, and evaluated
+    with robust and task-faithful criteria. At the same time, generalization across domains and setups
+    remains fragile, constraining deployment. The key outcome is a set of empirical findings and methodological
+    guardrails for studying subjective perception with pre-trained multimodal models, including where
+    robustness breaks. These findings support the future development of tools for media auditing, high-quality
+    content creation, and more informed access to multimedia content. RESUMEN Los avances en Inteligencia
+    Artificial (IA) y la investigación sobre la cognición humana han evolucionado en paralelo durante
+    décadas, informándose y limitándose mutuamente. Esta tesis adopta esa perspectiva y concibe la IA
+    como instrumento científico para estudiar la percepción humana subjetiva. En concreto, investiga si
+    fenómenos perceptivos intrínsecamente subjetivos presentan regularidades suficientes para ser modelados
+    computacionalmente cuando se emplean estructuras semánticas, representaciones multimodales y estrategias
+    de adaptación fundamentadas. El objetivo es desarrollar y evaluar críticamente modelos multimodales
+    de gran escala, semánticamente fundamentados, capaces de predecir variables de percepción subjetiva
+    a partir de contenido multimedia bajo protocolos fieles a la tarea, mediante su adaptación eficiente.
+    Este objetivo se fundamenta en primer lugar mediante un estudio de caso sobre predicción de recuerdo
+    de vídeos a partir de electroencefalografía (EEG), y posteriormente se concreta en tres dominios:
+    predicción de la memorabilidad de un vídeo, detección de estrategias de persuasión y modelado de la
+    percepción social. Para ello, la tesis propone un marco teórico sobre la percepción subjetiva basado
+    en un modelo cognitivo que conecta entrada sensorial, atención, memoria, representaciones internas
+    y acción. Distingue entre variables objetivas, con alta estabilidad intersujeto, y subjetivas, que
+    dependen del observador y el contexto. Un estudio de caso inicial basado en EEG muestra que descriptores
+    oscilatorios fundamentados funcionalmente contienen información predictiva sobre el recuerdo de vídeos,
+    a pesar de la considerable variabilidad intersujeto. Empíricamente, los modelos multimodales preentrenados
+    se tratan como fuertes priors semánticos y se evalúan con protocolos que consideran la ambigüedad
+    y variabilidad de las anotaciones. En memorabilidad, los resultados revelan interacciones entre interpretación
+    semántica, procesamiento visual y dinámica temporal, pero también generalización limitada. La adaptación
+    contrastiva y de bajo rango obtiene mejores resultados bajo los protocolos evaluados, aunque el escalado
+    no es monótono. Esto sugiere que la alineación, el diseño del backbone y la capacidad efectivamente
+    adaptada interactúan de forma más determinante que el tamaño total del modelo por sí solo. En persuasión,
+    la reformulación bajo un marco multietiqueta evidencia limitaciones previas y muestra que modelos
+    zero-shot y adaptados alcanzan rendimiento competitivo, mientras los análisis de atención revelan
+    redistribuciones específicas y fragilidad entre conjuntos de datos. En percepción social, se identifica
+    una estructura latente que organiza los rasgos, mientras que los resultados sugieren que el uso zero-shot
+    o la adaptación directa de bajo rango de modelos congelados no resulta suficiente por sí solo en este
+    escenario de datos limitados. Arquitecturas que proyectan características audiovisuales en un espacio
+    semántico compartido procesado por un modelo de lenguaje mayoritariamente congelado obtienen mejor
+    rendimiento. En conjunto, la tesis sostiene que la percepción subjetiva no es ni arbitraria ni trivialmente
+    predecible. Presenta regularidades que pueden capturarse con modelos semánticamente fundamentados,
+    adaptados de forma fundamentada y evaluados con criterios robustos y fieles a la tarea. No obstante,
+    la generalización entre dominios y configuraciones experimentales sigue siendo frágil, lo que limita
+    su despliegue. El principal resultado es un conjunto de hallazgos empíricos y criterios metodológicos
+    para estudiar la percepción subjetiva con modelos multimodales preentrenados. Estos hallazgos pueden
+    orientar el desarrollo futuro de herramientas para la auditoría de medios, la creación de contenidos
+    de calidad y un acceso más informado al contenido multimedia.'
+  bibtex: "@phdthesis{Mart_n_Fern_ndez,\n    title={Modeling Subjective Perception in Multimedia with\
+    \ Large-Scale Multimodal Models},\n    url={http://dx.doi.org/10.20868/upm.thesis.97188},\n    DOI={10.20868/upm.thesis.97188},\n\
+    \    school={Universidad Politecnica de Madrid - University Library},\n    author={Martín Fernández,\
+    \ Iván}\n}\n"
+  venue: Universidad Politécnica de Madrid
+- titulo: Hand Gesture Recognition Using MediaPipe Landmarks and Deep Learning Networks
+  tipo: congreso
+  estado: publicado
+  anio: 2025
+  doi: 10.5220/0013053500003890
+  autores:
+  - Manuel Gil-Martín
+  - Marco Raoul Marini
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Luigi Cinque
+  venue: '*International Conference on Agents and Artificial Intelligence (ICAART)*'
+  research: false
+  abstract: .Advanced Human Computer Interaction techniques are commonly used in multiple application
+    areas, from entertainment to rehabilitation. In this context, this paper proposes a framework to recognize
+    hand gestures using a limited number of landmarks from the video images. This hand gesture recognition
+    system comprises an image processing module that extracts and processes the coordinates of 21 hand
+    points called landmarks, and a deep neural network module that models and classifies the hand gestures.
+    These landmarks are extracted automatically through MediaPipe software. The experiments were carried
+    out over the IPN Hand dataset in an independent-user scenario using a Subject-Wise Cross Validation.
+    They cover the use of different landmark-based formats, normalizations, lengths of the gesture representations,
+    and number of landmarks used as inputs. The system obtains significantly better accuracy when using
+    the raw coordinates of the 21 landmarks through 125 timesteps and a light Recurrent Neural Network
+    architecture (80.56 ± 1.19 %) or the hand anthropometric measures (82.20 ± 1.15 %) compared to using
+    the speed of the hand landmarks through the gesture (72.93 ± 1.34 %). The proposed framework studied
+    the effect of different landmark-based normalizations over the raw coordinates, obtaining an accuracy
+    of 83.67 ± 1.12 % when using as reference the wrist landmark from each frame, and an accuracy of 84.66
+    ± 1.09 % when using as reference the wrist landmark from the first video frame of the current gesture.
+    In addition, the proposed solution provided high recognition performance even when only using the
+    coordinates from 6 (82.15 ± 1.16 %) or 4 (81.46 ± 1.17 %) specific hand landmarks using as reference
+    the wrist landmark from the first video frame of the current gesture.
+  bibtex: "@inproceedings{Gil_Mart_n_2025,\n    title={Hand Gesture Recognition Using MediaPipe Landmarks\
+    \ and Deep Learning Networks},\n    url={http://dx.doi.org/10.5220/0013053500003890},\n    DOI={10.5220/0013053500003890},\n\
+    \    booktitle={Proceedings of the 17th International Conference on Agents and Artificial Intelligence},\n\
+    \    publisher={SCITEPRESS - Science and Technology Publications},\n    author={Gil-Martín, Manuel\
+    \ and Marini, Marco and Martín-Fernández, Iván and Esteban-Romero, Sergio and Cinque, Luigi},\n  \
+    \  year={2025},\n    pages={24–30}\n}\n"
+- titulo: Exploring the Effect of Size, Architecture and Fine-Tuning Hyperparameters on Large Visual-Language
+    Model Adaptation for Video Memorability Prediction
+  tipo: congreso
+  estado: publicado
+  anio: 2025
+  doi: 10.1109/cbmi66578.2025.11339266
+  autores:
+  - David Luna-García
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: '*International Workshop on Content-Based Multimedia Indexing (CBMI)*'
+  research: false
+  abstract: Predicting video memorability involves modeling audiovisual content to estimate its likelihood
+    of being remembered-relevant in areas like recommendation, marketing, and education. Leveraging the
+    semantic power of Large Vision-Language Models (LVLMs), we adapt Qwen2.5-VL models using Low-Rank
+    Adaptation (LoRA) to this task. We evaluate the influence of model size (3B vs. 7B) and LoRA hyperparameters
+    ($r$, α) on performance. Our best result, an SRCC of 0.7658 on the Memento10k development dataset
+    using 5-Fold Cross Validation, surpasses previous approaches and confirms the importance of careful
+    tuning. Notably, the model with the best zero-shot performance (3B) also achieved the highest fine-tuned
+    score, showing that zero-shot evaluation can predict adaptation success. Results challenge assumptions
+    about scaling in LVLMs and highlight the potential of smaller, well-adapted models.
+  bibtex: "@inproceedings{Luna_Garc_a_2025,\n    title={Exploring the Effect of Size, Architecture and\
+    \ Fine-Tuning Hyperparameters on Large Visual-Language Model Adaptation for Video Memorability Prediction},\n\
+    \    url={http://dx.doi.org/10.1109/cbmi66578.2025.11339266},\n    DOI={10.1109/cbmi66578.2025.11339266},\n\
+    \    booktitle={2025 International Conference on Content-Based Multimedia Indexing (CBMI)},\n    publisher={IEEE},\n\
+    \    author={Luna-García, David and Martín-Fernández, Iván and Esteban-Romero, Sergio and Gil-Martín,\
+    \ Manuel and Fernández-Martínez, Fernando},\n    year={2025},\n    month=Oct, pages={1–7}\n}\n"
+- titulo: Multimodal Audio-Language Model for Speech Emotion Recognition
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.21437/odyssey.2024-41
+  autores:
+  - Jaime Bellver Soler
+  - Iván Martín-Fernández
+  - José Manuel Bravo-Pacheco
+  - Sergio Esteban
+  - Fernando Fernández-Martínez
+  - Luis Fernando D’Haro
+  venue: '*The Speaker and Language Recognition Workshop (Odyssey)*'
+  research: false
+  abstract: In this paper, we present an approach to speech emotion recognition (SER) leveraging advances
+    in machine learning and audio processing, particularly through the integration of Large Language Models
+    (LLMs) with audio capabilities. Our proposed architecture combines an audio encoder, specifically
+    the Whisper-large-v3 model [1], with LLMs Phi 1.5 [2] and Gemma 2b [3] to create a robust and effective
+    system for categorizing emotions in speech. We compare the performance of our models against existing
+    approaches, achieving outstanding results in speech emotion recognition. Our findings demonstrate
+    the effectiveness of audio-language models (ALMs), with the Whisper-large-V3 and Gemma 2b combination
+    outperforming other alternatives.
+  bibtex: "@inproceedings{Bellver_2024,\n    series={odyssey_2024},\n    title={Multimodal Audio-Language\
+    \ Model for Speech Emotion Recognition},\n    url={http://dx.doi.org/10.21437/odyssey.2024-41},\n\
+    \    DOI={10.21437/odyssey.2024-41},\n    booktitle={The Speaker and Language Recognition Workshop\
+    \ (Odyssey 2024)},\n    publisher={ISCA},\n    author={Bellver, Jaime and Martín-Fernández, Ivan and\
+    \ Bravo-Pacheco, Jose M. and Esteban, Sergio and Fernández-Martínez, Fernando and D’Haro, Luis Fernando},\n\
+    \    year={2024},\n    month=June, pages={288–295},\n    collection={odyssey_2024}\n}\n"
+- titulo: LLM-Driven Multimodal Fusion for Human Perception Analysis
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.1145/3689062.3689084
+  autores:
+  - Sergio Esteban-Romero
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - David Griol
+  - Zoraida Callejas
+  - Fernando Fernández-Martínez
+  venue: '*MuSe''24* @ ACM Multimedia'
+  research: false
+  abstract: The Multimodal Sentiment Analysis Challenge presents two distinct sub-challenges related to
+    human perception characteristics. This paper focuses on the MUSE-PERCEPTION challenge, which aims
+    to predict the perceptual attributes of CEOs from video data. Specifically, we propose a novel approach
+    that leverages Multimodal Large Language Models (MM-LLM) to integrate multimodal features and generate
+    accurate predictions. Our proposal explores both the direct generation of target values using tuned
+    Qwen-VL and the extraction of semantic representations from a pre-trained Gemma-2B model. The latter
+    integrates multimodal data such as facial expressions (vit-fer), audio (w2v-msp) and additional features
+    such as egemaps or facenet512 results. The input data involve a task-specific cue and an audio transcript.
+    Feature projectors map each modality into the semantic space of the LLM, and mean or attention clustering
+    aggregates the final hidden state of the LLM. Next, an MLP uses these aggregated representations to
+    predict 16 perceptual attributes. To optimize model performance, we experimented with several fitting
+    methods and implemented a combined mean absolute error (MAE) and Pearson correlation coefficient (ρ)
+    loss function. The experimental results shows the effectiveness of this approach, and the Gemma-2B-based
+    model achieves a solid second place in the challenge. These results underscore the potential of MM-LLMs
+    to improve the understanding of human perception in professional contexts.
+  bibtex: "@inproceedings{Esteban_Romero_2024,\n    series={MM ’24},\n    title={LLM-Driven Multimodal\
+    \ Fusion for Human Perception Analysis},\n    url={http://dx.doi.org/10.1145/3689062.3689084},\n \
+    \   DOI={10.1145/3689062.3689084},\n    booktitle={Proceedings of the 5th on Multimodal Sentiment\
+    \ Analysis Challenge and Workshop: Social Perception and Humor},\n    publisher={ACM},\n    author={Esteban-Romero,\
+    \ Sergio and Martín-Fernández, Iván and Gil-Martín, Manuel and Griol-Barres, David and Callejas-Carrión,\
+    \ Zoraida and Fernández-Martínez, Fernando},\n    year={2024},\n    month=Oct, pages={45–51},\n  \
+    \  collection={MM ’24}\n}\n"
+- titulo: 'THAU-UPM at EmoSPeech-IberLEF2024: Efficient Adaptation of Mono-modal and Multi-modal Large
+    Language Models for Automatic Speech Emotion Recognition'
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  enlace:
+    texto: PDF
+    url: https://hispana.mcu.es/es/registros/registro.do?tipoRegistro=MTD&idBib=62716408
+  autores:
+  - Sergio Esteban-Romero
+  - Jaime Bellver Soler
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - Luis Fernando D'Haro Enríquez
+  - Fernando Fernández-Martínez
+  venue: IberLEF 2024 @ SEPLN
+  research: false
+  abstract: 'Automatic Speech Emotion Recognition (SER) is a pivotal task across domains such as psychology,
+    healthcare, or human-computer interaction. This study, conducted within the framework of the EmoSpeech
+    challenge at IberLEF 2024, explores efficient adaptation techniques for mono-modal and multi-modal
+    large language models (LLMs) for SER in Spanish. The challenge includes two tasks: one that relies
+    solely on textual transcriptions and another that integrates audio signals. For the text-only task,
+    we fine-tune the multilingual Gemma-2B model using the Low-Rank Adaptation (LoRA) method, optimizing
+    low-rank adaptation parameters. For the multi-modal task, we employ Qwen-Audio-Chat, enhancing its
+    performance using the LoRA technique, and we propose a novel Whisper-Gemma model that integrates Whisper-large-v3
+    audio encoder with the Gemma LLM, training only a projection layer. The metrics obtained as a result
+    of the experimentation process demonstrate the potential of both approaches. The fine-tuned Gemma-2B
+    model achieves an f1-macro score of 0.6094 on the text-only task, while the Qwen-Audio-Chat model
+    reaches 0.8248, indicating significant improvements in emotional recognition capabilities when combining
+    both modalities. Additionally, the Whisper-Gemma model achieves a competitive f1-macro score of 0.7904,
+    underscoring the effectiveness of using pre-trained audio encoders and smaller LLMs in SER tasks.
+    These findings highlight the value of parameter-efficient fine-tuning methods and the integration
+    of robust audio encoders with LLMs to enhance SER performance.'
+- titulo: ARTIFICIAL INTELLIGENCE-BASED EMOTION RECOGNITION SYSTEMS TO ENHANCE STUDENT MOTIVATION
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.21125/iceri.2024.0326
+  autores:
+  - José Manuel Bravo-Pacheco
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Manuel Gil-Martín
+  - Rubén San-Segundo
+  - Fernando Fernández-Martínez
+  venue: '*ICERI 2024 Proceedings* 942–950'
+  research: false
+  abstract: In contemporary education, traditional methodologies often struggle to captivate today's learners,
+    who are deeply immersed in a fast-paced, tech-driven world. To effectively engage this generation,
+    it's imperative to adopt innovative teaching methods that cater to diverse learning styles and leverage
+    cutting-edge technologies. This challenge is particularly pertinent in developing an emotion recognition
+    system capable of analyzing raw images or facial landmarks to discern the emotions exhibited by individuals.
+    Our Educational Innovation Project, "DEMOSEI - Design and implementation of demonstrator systems for
+    their application in the teaching-learning process in Intelligent Electronic Systems subjects," aims
+    to pioneer a novel approach in integrating emotion recognition technology into educational settings.
+    This work focuses on utilizing deep learning models, such as Convolutional Neural Networks (CNNs)
+    and facial landmark detection algorithms, to accurately identify and interpret human emotions. By
+    harnessing the power of these artificial intelligence-driven tools, students can explore and understand
+    the intricacies of emotional cues through practical applications. The project encompasses a comprehensive
+    pipeline from data acquisition and preprocessing to model training and deployment, empowering students
+    to delve into every stage of artificial intelligence development. The system is designed as an open
+    platform, encouraging students to experiment with different deep learning architectures and customization
+    options. Leveraging TensorFlow and Keras in Python, the system supports deployment on versatile platforms
+    like Google Colab or Raspberry Pi, ensuring accessibility and scalability in educational environments.
+    The system holds significant relevance across diverse academic disciplines, including computer science,
+    psychology, and artificial intelligence. Its interdisciplinary nature not only enhances educational
+    experiences but also fosters collaboration and innovation among students from varied backgrounds.
+    By bridging the gap between theoretical knowledge and practical application, this system prepares
+    learners to navigate the evolving landscape of artificial intelligence and contribute meaningfully
+    to the field.
+  bibtex: "@inproceedings{Bravo_Pacheco_2024,\n    series={ICERI2024},\n    title={ARTIFICIAL INTELLIGENCE-BASED\
+    \ EMOTION RECOGNITION SYSTEMS TO ENHANCE STUDENT MOTIVATION},\n    volume={1},\n    ISSN={2340-1095},\n\
+    \    url={http://dx.doi.org/10.21125/iceri.2024.0326},\n    DOI={10.21125/iceri.2024.0326},\n    booktitle={ICERI2024\
+    \ Proceedings},\n    publisher={IATED},\n    author={Bravo-Pacheco, José Manuel and Martín-Fernández,\
+    \ Iván and Esteban-Romero, Sergio and Gil-Martín, Manuel and San-Segundo, Rubén and Fernández-Martínez,\
+    \ Fernando},\n    year={2024},\n    month=Nov, pages={942–950},\n    collection={ICERI2024}\n}\n"
+  ambito: docencia
+- titulo: Frequency Analysis and Transfer Learning Across Different Body Sensor Locations in Parkinson’s
+    Disease Detection Using Inertial Signals
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  doi: 10.3390/ecsa-11-20507
+  autores:
+  - Alejandro Rey-Díaz
+  - Iván Martín-Fernández
+  - Rubén San-Segundo
+  - Manuel Gil-Martín
+  venue: '*ECSA-11* · Engineering Proceedings 82(1):32'
+  research: false
+  abstract: A detailed analysis of the inertial signals input is required when using deep learning models
+    for Parkinson’s Disease detection. This work explores the possibility of reducing the input size of
+    the models by studying the most appropriate frequency range and determines if it is feasible to evaluate
+    subjects with different sensor locations than those used during training. For experimentation, 3.2
+    s windows are used to classify signals between Parkinson’s patients and control subjects, applying
+    Fast Fourier Transform to the inertial signals and following a Leave-One-Subject-Out Cross-Validation
+    methodology for the PD-BioStampRC21 dataset. It has been observed that the frequency range of 0 to
+    5 Hz offers a classification accuracy rate of 75.75 ± 0.62% using the five available sensors for training
+    and evaluation, which is close to the model’s performance over the entire frequency range, from 0
+    to 15.625 Hz, which is 77.46 ± 0.60%. Regarding the transfer learning between sensors located in different
+    body parts, it was observed that training and evaluating the model using data from the right forearm
+    resulted in an accuracy of 65.17 ± 0.69%. When the model was trained with data from the opposite forearm,
+    the accuracy was similar, at 63.57 ± 0.69%. Likewise, comparable results were found when using data
+    from the other forearm and when training and evaluating with opposite thighs, with accuracy reductions
+    not exceeding 3%.
+  bibtex: "@inproceedings{Rey_D_az_2024,\n    series={ECSA-11},\n    title={Frequency Analysis and Transfer\
+    \ Learning Across Different Body Sensor Locations in Parkinson’s Disease Detection Using Inertial\
+    \ Signals},\n    url={http://dx.doi.org/10.3390/ecsa-11-20507},\n    DOI={10.3390/ecsa-11-20507},\n\
+    \    booktitle={ECSA-11},\n    publisher={MDPI},\n    author={Rey-Díaz, Alejandro and Martín-Fernández,\
+    \ Iván and San-Segundo, Rubén and Gil-Martín, Manuel},\n    year={2024},\n    month=Nov, pages={32},\n\
+    \    collection={ECSA-11}\n}\n"
+
+# --- propuestas por el detector: completar y quitar `borrador: true` ---
+- titulo: Multimodal and Multilingual Olfactory Matching based on Contrastive Learning
+  borrador: true
+  tipo: congreso
+  estado: publicado
+  anio: 2024
+  enlace:
+    texto: PDF
+    url: https://ceur-ws.org/Vol-3658/paper24.pdf
+  autores:
+  - Sergio Esteban-Romero
+  - Iván Martín-Fernández
+  - Jaime Bellver-Soler
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: MediaEval 2023 · *CEUR Workshop Proceedings* Vol-3658
+  research: false
+  abstract: This paper introduces an innovative approach to the multimodal smell identification task,
+    using CLIPbased solutions employing Vision Transformers (ViT) as image processors and language-specific
+    text encoders. The proposed method addresses the question of whether image-text pairs convey similar
+    olfactory experiences by aligning them in a shared embedding space.A notable consideration in our
+    study is the challenge posed by class imbalance, where certain olfactory experiences have a more significant
+    representation. Hence, this paper describes a supervised methodology during the training of the CLIPbased
+    model, enhancing positive olfactory relationships while mitigating them otherwise. Additionally, we
+    have also explored different data balancing procedures aimed at preserving the original distribution
+    between languages. One of our proposed approaches has demonstrated enhanced accuracy compared to the
+    top-performing result reported in the past 2022 MUSTI challenge edition.

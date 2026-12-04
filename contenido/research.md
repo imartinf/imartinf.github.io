@@ -16,7 +16,7 @@ For everything else, see my
 
 ### Modeling Subjective Perception in Multimedia with Large-Scale Multimodal Models
 
-Universidad Politécnica de Madrid<!-- ← año de defensa y enlace al PDF, pendientes -->
+Universidad Politécnica de Madrid · 2026 · [10.20868/UPM.thesis.97188](https://doi.org/10.20868/UPM.thesis.97188)
 
 Perceptual variables are annotated by people, and people disagree in ways that repeat.
 The thesis argues that this disagreement is signal rather than noise, and builds

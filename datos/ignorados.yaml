@@ -4,4 +4,7 @@
 #
 # - doi: 10.2139/ssrn.0000000
 # - titulo: Título exacto del trabajo
-[]
+- doi: 10.2139/ssrn.6228831
+  titulo: Improving Video Transformer ISLR through Confidence-Guided and Motion-Aware Frame Selection
+- doi: 10.2139/ssrn.4453302
+  titulo: Leveraging In-Domain Clip for Emotion Prediction Elicited by Artworks
