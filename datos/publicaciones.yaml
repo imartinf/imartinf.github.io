@@ -655,6 +655,90 @@
   revista: Applied Soft Computing (Elsevier)
   research: false
 
+# --- MediaEval 2025 (working notes en 2025.multimediaeval.com) ---
+- titulo: Overview of The MediaEval 2025 Predicting Movie and Commercial Memorability Task
+  tipo: workshop
+  estado: aceptado
+  anio: 2025
+  enlace:
+    texto: PDF
+    url: https://2025.multimediaeval.com/paper3.pdf
+  autores:
+  - Iván Martín-Fernández
+  - Mihai Gabriel Constantin
+  - Claire-Hélène Demarty
+  - Manuel Gil-Martín
+  - Sebastian Halder
+  - Bogdan Ionescu
+  - Rukiye Savran Kiziltepe
+  - Ana Matran-Fernandez
+  - Alba G. Seco de Herrera
+  venue: MediaEval 2025, Predicting Movie and Commercial Memorability task
+  research: true
+  resumen: >-
+    The 2025 edition of the task I co-organise moves from short clips to long-form content, with three
+    new datasets: 660 annotated movie excerpts, EEG from 27 viewers of those excerpts, and 424 commercials.
+  abstract: >-
+    This paper presents the 2025 edition of the MediaEval Predicting Movie and Commercial Memorability
+    task, which marks a shift in scope from short, out-of-context clips to long-form content. This edition
+    introduces three new datasets: the Movie Memorability Dataset with 660 annotated excerpts; the Essex
+    EEG Movie Memory dataset, which features electroencephalography (EEG) signals from 27 participants
+    who watched a subset of those movie excerpts; and VIDEM, a collection of 424 annotated commercial
+    videos. The task is structured around two subtasks, movie memorability and commercial memorability,
+    each comprising two challenges. For movie memorability, participants predict long-term memorability
+    scores from video content and detect individual recall using EEG data. For commercial memorability,
+    the challenges focus on predicting both video memorability and brand recall. This paper outlines the
+    task setup, datasets, extracted features, and evaluation procedures.
+  bibtex: |
+    @inproceedings{martin2025overview,
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Constantin, Mihai Gabriel and Demarty, Claire-H{\'e}l{\`e}ne and Gil-Mart{\'\i}n, Manuel and Halder, Sebastian and Ionescu, Bogdan and Savran Kiziltepe, Rukiye and Matran-Fernandez, Ana and Seco de Herrera, Alba G.},
+        title = {Overview of The MediaEval 2025 Predicting Movie and Commercial Memorability Task},
+        booktitle = {MediaEval'25: Multimedia Evaluation Workshop},
+        address = {Dublin, Ireland},
+        year = {2025},
+        url = {https://2025.multimediaeval.com/paper3.pdf}
+    }
+- titulo: Exploring Movie Recall Prediction Using Functional Descriptors of the EEG Signal
+  tipo: workshop
+  estado: aceptado
+  anio: 2025
+  enlace:
+    texto: PDF
+    url: https://2025.multimediaeval.com/paper4.pdf
+  autores:
+  - Iván Martín-Fernández
+  - Mario Lobo-Alonso
+  - Sergio Esteban-Romero
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: MediaEval 2025, Predicting Movie and Commercial Memorability task
+  research: true
+  resumen: >-
+    Oscillatory EEG features from five functional domains —visual, auditory, semantic, attentional and
+    emotional— to predict whether a movie clip will be recalled. Semantic and visual descriptors work
+    best (mean AUC 0.556), and training on each subject's own data reaches **0.656** on the test set.
+  abstract: >-
+    We present the contribution of THAU Group to the MediaEval Predicting Movie and Commercial Memorability
+    Challenge, focusing on Challenge 1.2: predicting subject-wise movie clip recall from EEG data. The
+    goal is to identify brain processes linked to long-term recall in naturalistic settings and to test
+    whether established neural markers can support predictive models. Focusing on five functional domains—visual,
+    auditory, semantic, attentional, and emotional—we extract oscillatory features and train ElasticNet
+    classifiers with Leave-One-Subject-Out validation. Semantic and visual descriptors prove most predictive
+    (mean AUC = 0.556), though performance varies across individuals. Clustering by per-area AUCs reveals
+    four subject profiles, and training only on data belonging to the subject being evaluated yields the
+    best test result on the testing set (AUC = 0.656). These findings underscore strong subject dependency
+    in EEG-based recall prediction and point toward adaptive, domain-specific models for long-term audiovisual
+    memory.
+  bibtex: |
+    @inproceedings{martin2025exploring,
+        author = {Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Lobo-Alonso, Mario and Esteban-Romero, Sergio and Gil-Mart{\'\i}n, Manuel and Fern{\'a}ndez-Mart{\'\i}nez, Fernando},
+        title = {Exploring Movie Recall Prediction Using Functional Descriptors of the EEG Signal},
+        booktitle = {MediaEval'25: Multimedia Evaluation Workshop},
+        address = {Dublin, Ireland},
+        year = {2025},
+        url = {https://2025.multimediaeval.com/paper4.pdf}
+    }
+
 # --- añadidas el 2026-12-04 a partir del detector ---
 - titulo: Optimizing Sequential Models through Temporal Landmark Selection and Normalization for Sign
     Language Recognition
