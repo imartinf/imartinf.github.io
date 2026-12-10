@@ -327,6 +327,54 @@
         doi = {10.1007/s11263-026-02880-6}
     }
 - titulo: >-
+    Tennis Activity Recognition Dataset for Stroke Classification using Cross-Device Wearable Accelerometers
+  tipo: revista
+  estado: publicado
+  anio: 2026
+  doi: 10.1038/s41597-026-09053-7
+  autores:
+  - Manuel Gil-Martín
+  - Iván Martín-Fernández
+  - Sergio Esteban-Romero
+  - Daniel Olsson-Andrés
+  - Fernando Fernández-Martínez
+  autores_cv: >-
+    M. Gil-Martín, **Iván Martín-Fernández**, S. Esteban-Romero, D. Olsson-Andrés, F. Fernández-Martínez
+  venue: '*Scientific Data*'
+  revista: Scientific Data
+  jcr:
+    factor: 6.9
+    cuartil: Q1
+    top25: true
+  correspondencia: false
+  research: true
+  resumen: >-
+    TAR: four wrist-, chest- and waist-worn accelerometers record 20 players performing six tennis strokes and
+    actions on two hardware platforms — **28,800** labelled windows for cross-subject and cross-device recognition.
+  abstract: >-
+    This paper presents the Tennis Activity Recognition (TAR) dataset, an inertial dataset for human activity
+    recognition in tennis-specific gestures using distributed wearable sensors and Bluetooth Low Energy (BLE)
+    communication with timestamp-based temporal alignment. The dataset was collected through a multi-sensor
+    body-worn setup composed of four inertial measurement units placed on the chest, waist, and both wrists,
+    enabling full upper-body motion capture during sport execution through 12-channel inertial signals. Data
+    were acquired from 20 subjects performing six indoor tennis-related activities (Drive, Serve, Backhand
+    one-handed, Backhand two-handed, Lob, and Waiting), across controlled sessions and two hardware
+    configurations, including custom-designed wearable nodes and commercial M5StickC-Plus2 devices. The dataset
+    includes multichannel acceleration sequences and activity labels stored in fixed-length windows of 200
+    samples at 50 Hz, comprising 28,800 labelled windows. This corpus supports model training and evaluation
+    for tennis-related activity recognition. It is designed to ensure subject diversity, balanced class
+    distribution, and consistency across the two evaluated hardware configurations, enabling the assessment
+    of cross-subject generalisation and transferability between these sensing platforms, and facilitating
+    research in wearable sensing, distributed sensor systems, and real-time sports analytics.
+  bibtex: |
+    @article{10.1038/s41597-026-09053-7,
+        author = {Gil-Mart{\'\i}n, Manuel and Mart{\'\i}n-Fern{\'a}ndez, Iv{\'a}n and Esteban-Romero, Sergio and Olsson-Andr{\'e}s, Daniel and Fern{\'a}ndez-Mart{\'\i}nez, Fernando},
+        title = {Tennis Activity Recognition Dataset for Stroke Classification using Cross-Device Wearable Accelerometers},
+        journal = {Scientific Data},
+        year = {2026},
+        doi = {10.1038/s41597-026-09053-7}
+    }
+- titulo: >-
     A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals
   tipo: revista
   estado: publicado
