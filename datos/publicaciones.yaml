@@ -21,6 +21,57 @@
 #   borrador: true  → propuesta del detector; no se publica hasta quitarlo.
 
 - titulo: >-
+    Transformer-Based EEG Visual Classification: Cross-Subject Generalization and Contrastive Learning
+    Strategies
+  tipo: revista
+  estado: publicado
+  anio: 2026
+  doi: 10.1016/j.mlwa.2026.101093
+  autores:
+  - María Cañero-López
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - Rubén San-Segundo
+  autores_cv: 'M. Cañero-López, **Iván Martín-Fernández**, M. Gil-Martín, R. San-Segundo'
+  venue: '*Machine Learning with Applications* 27:101093'
+  revista: Machine Learning with Applications
+  referencia: '27:101093'
+  jcr:
+    factor: 6.1
+    cuartil: Q1
+    top25: false  # REVISAR en JCR: ¿está en el 25% superior de su categoría?
+  correspondencia: false
+  research: true
+  resumen: >-
+    EEG-based visual classification on EEG-ImageNet across four protocols. A 0.22 M-parameter Transformer
+    beats EEGChannelNet by **7.5 points** with 25× fewer parameters; contrastive losses add no significant
+    accuracy, and only full tangent-space alignment lifts unseen-subject accuracy above chance (**14.9%**).
+  abstract: 'Electroencephalography (EEG) is a common modality for decoding neural activity in Brain-Computer
+    Interfaces (BCIs) due to its non-invasive nature, low cost, and high temporal resolution. However,
+    inter-subject variability remains a major obstacle for models intended to generalize to unseen individuals.
+    This work evaluates two deep learning architectures for EEG-based visual image classification (EEGChannelNet
+    and a lightweight Transformer encoder with 0.22 M parameters) across four evaluation protocols on
+    the six-subject EEG-ImageNet benchmark: multi-subject, single-subject, Leave-One-Subject-Out (LOSO),
+    and fine-tuning. To study inter-subject variability, this study evaluates Riemannian Recentering (ITSA-Rec),
+    full Individual Tangent Space Alignment (Full ITSA) with supervised Procrustes rotation, and three
+    contrastive learning objectives (SimCLR, SupCon, and Siamese Triplet Loss). Across five random seeds
+    in the multi-subject protocol, the Transformer outperforms EEGChannelNet by 7.47 percentage points
+    (58.05 ± 1.59% vs. 50.58 ± 1.14%, p < 0.001) while using 25 × fewer parameters and maintains comparable
+    accuracy under contiguous-block (60.17%) and strict image-disjoint (57.86%) splits. Within this six-subject
+    EEG-ImageNet benchmark, the Transformer achieves competitive performance relative to prior EEG-only
+    baselines evaluated under the same 55–95 Hz band and cropping protocol. Contrastive losses do not
+    yield statistically significant mean accuracy gains over cross-entropy alone in multi-subject evaluation,
+    although SupCon reduces run-to-run variance. Under LOSO, unadapted models and contrastive objectives
+    remain near the 2.5% chance level on held-out target subjects, whereas Full ITSA reaches 14.88 ± 2.83%
+    test accuracy. Exploratory embedding-space analyses confirm statistically significant subject separation
+    in the 128D latent space (p < 0.005), consistent with the difficulty of zero-shot cross-subject transfer.'
+  bibtex: "@article{Ca_ero_L_pez_2027,\n    title={Transformer-based EEG visual classification: Cross-subject\
+    \ generalization and contrastive learning strategies},\n    volume={27},\n    ISSN={2666-8270},\n\
+    \    url={http://dx.doi.org/10.1016/j.mlwa.2026.101093},\n    DOI={10.1016/j.mlwa.2026.101093},\n\
+    \    journal={Machine Learning with Applications},\n    publisher={Elsevier BV},\n    author={Cañero-López,\
+    \ María and Martín-Fernández, Iván and Gil-Martín, Manuel and San-Segundo, Rubén},\n    year={2027},\n\
+    \    month=Mar, pages={101093}\n}\n"
+- titulo: >-
     Principled Evaluation of Multi-Label Persuasion in Advertisements with Large Vision-Language Models
   tipo: revista
   estado: publicado
