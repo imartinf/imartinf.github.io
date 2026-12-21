@@ -1260,3 +1260,110 @@
     have also explored different data balancing procedures aimed at preserving the original distribution
     between languages. One of our proposed approaches has demonstrated enhanced accuracy compared to the
     top-performing result reported in the past 2022 MUSTI challenge edition.
+
+# --- propuestas por el detector: completar y quitar `borrador: true` ---
+- titulo: 'Modeling Subjective Perception in Multimedia Through Large-Scale Multimodal Models: A PhD Thesis
+    Overview'
+  borrador: true
+  tipo: congreso
+  estado: publicado
+  anio: 2026
+  doi: 10.21437/iberspeech.2026-31
+  autores:
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: '*IberSPEECH*'
+  research: false
+  abstract: 'This paper reports the main experiences and findings of the PhD Thesis elaborated by the
+    author. The thesis investigates the use of large-scale multimodal models for modeling subjective human-perception
+    variables from multimedia content, with a particular focus on semantically grounded representations,
+    parameter-efficient adaptation, and task-faithful evaluation. The work is organized around four complementary
+    research directions: EEG-based long-term recall prediction, video memorability estimation, persuasion
+    strategy detection, and social perception modeling. Across these tasks, different adaptation strategies,
+    including contrastive learning, Low-Rank Adaptation (LoRA), and modality projector fine-tuning, are
+    explored together with explainability analyses and robust evaluation methodologies. The results highlight
+    the potential of large-scale multimodal models while emphasizing the importance of adaptation design,
+    evaluation protocols, and model behavior analysis.'
+  bibtex: "@inproceedings{Mart_n_Fern_ndez_2026,\n    series={iberspeech_2026},\n    title={Modeling Subjective\
+    \ Perception in Multimedia Through Large-Scale Multimodal Models: A PhD Thesis Overview},\n    url={http://dx.doi.org/10.21437/iberspeech.2026-31},\n\
+    \    DOI={10.21437/iberspeech.2026-31},\n    booktitle={IberSPEECH 2026},\n    publisher={ISCA},\n\
+    \    author={Martín-Fernández, Iván and Gil-Martín, Manuel and Fernández-Martínez, Fernando},\n  \
+    \  year={2026},\n    month=Nov, pages={154–159},\n    collection={iberspeech_2026}\n}\n"
+- titulo: Efficient Adaptation of Vision-Language Models for German Sign Language Translation
+  borrador: true
+  tipo: congreso
+  estado: publicado
+  anio: 2026
+  doi: 10.21437/iberspeech.2026-45
+  autores:
+  - Sergio Esteban-Romero
+  - Claudia Vila-Palacios
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - Fernando Fernández-Martínez
+  venue: '*IberSPEECH*'
+  research: false
+  abstract: Vision-language Models (VLMs) have demonstrated strong visual understanding capabilities across
+    a wide range of domains and tasks. However, their application to Sign Language Translation (SLT) remains
+    underexplored compared with traditional pose-estimation-based pipelines. In this work, we investigate
+    the efficient adaptation of the pretrained InternVL2-2B vision-language model using Low-Rank Adaptation
+    (LoRA) for German Sign Language (DGS) translation. We evaluate our approach on DGS-Fabeln-1, a publicly
+    available dataset recorded with professional equipment and comprising seven well-known tales performed
+    by a single native DGS storyteller. Our method achieves a BERTScore-F1 of 0.7271, which, to the best
+    of our knowledge, is the first reported result for SLT on this dataset. These results provide an initial
+    indication that parameter-efficient adaptation of VLMs can be a future direction for SLT, motivating
+    further evaluation on larger and more diverse sign language datasets.
+  bibtex: "@inproceedings{Esteban_Romero_2026,\n    series={iberspeech_2026},\n    title={Efficient Adaptation\
+    \ of Vision-Language Models for German Sign Language Translation},\n    url={http://dx.doi.org/10.21437/iberspeech.2026-45},\n\
+    \    DOI={10.21437/iberspeech.2026-45},\n    booktitle={IberSPEECH 2026},\n    publisher={ISCA},\n\
+    \    author={Esteban-Romero, Sergio and Vila-Palacios, Claudia and Martín-Fernández, Iván and Gil-Martín,\
+    \ Manuel and Fernández-Martínez, Fernando},\n    year={2026},\n    month=Nov, pages={228–233},\n \
+    \   collection={iberspeech_2026}\n}\n"
+- titulo: 'Transformer-based EEG visual classification: Cross-subject generalization and contrastive learning
+    strategies'
+  borrador: true
+  tipo: revista
+  estado: publicado
+  anio: 2026
+  doi: 10.1016/j.mlwa.2026.101093
+  autores:
+  - María Cañero-López
+  - Iván Martín-Fernández
+  - Manuel Gil-Martín
+  - Rubén San-Segundo
+  venue: '*Machine Learning with Applications* 27:101093–101093'
+  revista: Machine Learning with Applications
+  referencia: 27:101093–101093
+  autores_cv: PENDIENTE
+  jcr:
+    factor: null
+    cuartil: null
+    top25: null
+  correspondencia: null
+  research: false
+  abstract: 'Electroencephalography (EEG) is a common modality for decoding neural activity in Brain-Computer
+    Interfaces (BCIs) due to its non-invasive nature, low cost, and high temporal resolution. However,
+    inter-subject variability remains a major obstacle for models intended to generalize to unseen individuals.
+    This work evaluates two deep learning architectures for EEG-based visual image classification (EEGChannelNet
+    and a lightweight Transformer encoder with 0.22 M parameters) across four evaluation protocols on
+    the six-subject EEG-ImageNet benchmark: multi-subject, single-subject, Leave-One-Subject-Out (LOSO),
+    and fine-tuning. To study inter-subject variability, this study evaluates Riemannian Recentering (ITSA-Rec),
+    full Individual Tangent Space Alignment (Full ITSA) with supervised Procrustes rotation, and three
+    contrastive learning objectives (SimCLR, SupCon, and Siamese Triplet Loss). Across five random seeds
+    in the multi-subject protocol, the Transformer outperforms EEGChannelNet by 7.47 percentage points
+    (58.05 ± 1.59% vs. 50.58 ± 1.14%, p < 0.001) while using 25 × fewer parameters and maintains comparable
+    accuracy under contiguous-block (60.17%) and strict image-disjoint (57.86%) splits. Within this six-subject
+    EEG-ImageNet benchmark, the Transformer achieves competitive performance relative to prior EEG-only
+    baselines evaluated under the same 55–95 Hz band and cropping protocol. Contrastive losses do not
+    yield statistically significant mean accuracy gains over cross-entropy alone in multi-subject evaluation,
+    although SupCon reduces run-to-run variance. Under LOSO, unadapted models and contrastive objectives
+    remain near the 2.5% chance level on held-out target subjects, whereas Full ITSA reaches 14.88 ± 2.83%
+    test accuracy. Exploratory embedding-space analyses confirm statistically significant subject separation
+    in the 128D latent space (p < 0.005), consistent with the difficulty of zero-shot cross-subject transfer.'
+  bibtex: "@article{Ca_ero_L_pez_2027,\n    title={Transformer-based EEG visual classification: Cross-subject\
+    \ generalization and contrastive learning strategies},\n    volume={27},\n    ISSN={2666-8270},\n\
+    \    url={http://dx.doi.org/10.1016/j.mlwa.2026.101093},\n    DOI={10.1016/j.mlwa.2026.101093},\n\
+    \    journal={Machine Learning with Applications},\n    publisher={Elsevier BV},\n    author={Cañero-López,\
+    \ María and Martín-Fernández, Iván and Gil-Martín, Manuel and San-Segundo, Rubén},\n    year={2027},\n\
+    \    month=Mar, pages={101093}\n}\n"
